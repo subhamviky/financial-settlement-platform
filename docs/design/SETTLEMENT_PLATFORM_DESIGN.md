@@ -235,13 +235,13 @@ CI validates the events the Java tests really produce against the schema. The re
 - **audit-ai:** `build_audit_llm()` returns E2A's `SimulatedLLMService`, which writes a policy-citing explanation. A managed provider replaces it by profile, without code changes.
 - **settlement-service:** calls no model. Its agent is deterministic: `buildMessages` returns null, so the lifecycle has no model step.
 
-### 5.8 Deployment on Google Cloud, free tier (status: verified, 25 November 2026)
+### 5.8 Deployment on Google Cloud (status: verified, 25 November 2026)
 
-The same two services also run in the Google Cloud trial project of the GenAI landscape (hub design note GCP-01), selected by the `gcp` Spring profile and `infra/gcp` stacks; Azure remains the reference deployment above. Everything is Always Free or trial credit; billing for 1 to 25 November was ₹0.00 of ₹28,569.00.
+The same two services also run in the Google Cloud project of the GenAI landscape (hub design note GCP-01), selected by the `gcp` Spring profile and `infra/gcp` stacks; Azure remains the reference deployment above.
 
 | Service | Resources (`settlement-service/infra/gcp`, `audit-ai-service/infra/gcp`) |
 |---|---|
-| settlement-service | <ul><li>Cloud Run, 1 vCPU and 1 GiB, scaled to zero, CPU only during requests, Direct VPC egress to private ranges only; never public: `run.invoker` for the listed service accounts only.</li><li>The ledger: PostgreSQL 16 (`postgres:16-alpine`, mirrored into Artifact Registry) on an Always Free e2-micro Container-Optimized OS VM, no external address, Private Google Access, a firewall for the Cloud Run range and for IAP SSH; a daily `pg_dump` to Cloud Storage.</li><li>Secret Manager secret `settlement-db-password`: read by the VM at boot (cloud-init) and by Cloud Run as `DB_PASSWORD`.</li><li>Pub/Sub topic `settlement-events` (the outbox publisher); Cloud Scheduler job `POST /internal/jobs/maintenance` (outbox relay and stale-claim recovery, because Cloud Run has no CPU between requests).</li></ul> |
+| settlement-service | <ul><li>Cloud Run, 1 vCPU and 1 GiB, scaled to zero, CPU only during requests, Direct VPC egress to private ranges only; never public: `run.invoker` for the listed service accounts only.</li><li>The ledger: PostgreSQL 16 (`postgres:16-alpine`, mirrored into Artifact Registry) on an e2-micro Container-Optimized OS VM, no external address, Private Google Access, a firewall for the Cloud Run range and for IAP SSH; a daily `pg_dump` to Cloud Storage.</li><li>Secret Manager secret `settlement-db-password`: read by the VM at boot (cloud-init) and by Cloud Run as `DB_PASSWORD`.</li><li>Pub/Sub topic `settlement-events` (the outbox publisher); Cloud Scheduler job `POST /internal/jobs/maintenance` (outbox relay and stale-claim recovery, because Cloud Run has no CPU between requests).</li></ul> |
 | audit-ai-service | <ul><li>Cloud Run, 1 vCPU and 512 MiB, scaled to zero; Firestore (default database, collection `audit`) for findings and claims.</li><li>A Pub/Sub push subscription to `POST /pubsub/settlement-events` with its own invoker account, a dead-letter topic and its subscription.</li></ul> |
 
 Callers and identity. Each caller is a Google service account; Cloud Run IAM checks the Google ID token's signature and audience, and E2A's `gcp_cloud_run` source maps the verified e-mail to granted tenants and actions (`identity_subject_roles`): O2C `settlement.submit` and `settlement.read`; reconciliation `settlement.adjust` and `settlement.read`; audit-ai and the assistant read (the assistant also adjusts, after a second person approves). A token without an e-mail matches no grant (`403`).
@@ -464,7 +464,7 @@ What the cloud run confirmed: an order paid through the ledger; the settlement e
 | G-7 | `outbox_event.payload` is `varchar(4000)` | Limit | Long reasons could exceed it; `text` would remove the limit |
 | G-8 | audit-ai's settlement-service client had no circuit breaker or retry | Fixed | Reads are retried on transport failures and 5xx (jittered backoff, retry budget), never on 4xx, behind a circuit breaker that refuses at once during an outage (`settlement_client.py`) |
 | G-9 | `minReplicas` 0 for settlement-service: no relay runs while scaled to zero | Note | Events wait in the outbox until a request wakes a replica; set 1 if timeliness matters |
-| G-11 | The ledger VM is one machine with one disk, an Always Free e2-micro | Note | A VM failure stops settlement until it is replaced; the daily `pg_dump` bounds the loss; there is no standby. Acceptable for a demonstration landscape. |
+| G-11 | The ledger VM is one machine with one disk, an e2-micro | Note | A VM failure stops settlement until it is replaced; the daily `pg_dump` bounds the loss; there is no standby. Acceptable for a demonstration landscape. |
 | G-12 | The first apply can fail while the VM boots (parallel creation) | Note | A second apply succeeds; an explicit wait would remove it |
 | D-1 | The requirements list the Service Bus publisher and durable findings as backlog | Done since | Implemented (Sections 5.4, 6) |
 
