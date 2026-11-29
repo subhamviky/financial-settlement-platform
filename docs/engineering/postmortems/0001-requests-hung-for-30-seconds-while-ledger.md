@@ -2,7 +2,7 @@
 
 - **Date of the work:** 2026-11-27
 - **Severity:** SEV-3 (see the platform README)
-- **Status:** Actions partly open
+- **Status:** Actions complete
 - **Authors:** repository owner, with Claude
 
 ## Summary
@@ -34,4 +34,4 @@ The system did not invent a result or half-write anything; recovery needed no re
 | Action | Type | Status |
 |---|---|---|
 | 5 s connection timeout on the GCP profile | mitigate | Done |
-| Repeat drill 1 to measure the new behaviour | detect | Open |
+| Repeat drill 1 to measure the new behaviour | detect | Done (29 November 2026: 503 in 5.27 s; recovery 38 s) |
