@@ -14,7 +14,7 @@ A) Keep 30 s. B) `application-gcp.yml` sets the pool's `connection-timeout` to 5
 
 ## Decision
 
-B. Drill 1 is to be repeated to measure the effect.
+B. Drill 1 was repeated on 29 November 2026: with the VM stopped, the health probe answers 503 (it was no answer) and a request answers 503 in 5.27 s.
 
 ## Consequences
 
