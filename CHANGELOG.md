@@ -2,6 +2,10 @@
 
 Newest first. Format: [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 30 November 2026
+### Fixed
+- `CloudRunOutboxTests.ScheduledMaintenance` no longer fails at random: the outbox relay's timer ran once at start-up with no initial delay, so it could publish the test's events before the test looked at them. The relay now has `settlement.outbox.relay-initial-delay-ms` (default 0, behaviour unchanged) and the test sets it.
+
 ## 28 November 2026
 ### Added
 - Engineering records (`docs/engineering/`): ADRs, post-incident review, threat model, data classification, operations and test strategy, API reference, product documents.

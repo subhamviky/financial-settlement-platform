@@ -22,7 +22,10 @@ public class OutboxRelay {
         this.publisher = publisher;
     }
 
-    @Scheduled(fixedDelayString = "${settlement.outbox.relay-interval-ms:2000}")
+    // The first run is at start-up by default (initial delay 0); a test that must see events still in the outbox sets
+    // settlement.outbox.relay-initial-delay-ms so that no timer run can publish them first.
+    @Scheduled(fixedDelayString = "${settlement.outbox.relay-interval-ms:2000}",
+               initialDelayString = "${settlement.outbox.relay-initial-delay-ms:0}")
     @Transactional
     public int relay() {
         List<OutboxEvent> batch = outbox.findByPublishedAtIsNullOrderByIdAsc(PageRequest.of(0, 100));
