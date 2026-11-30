@@ -51,7 +51,8 @@ class CloudRunOutboxTests {
 
     @Nested
     @SpringBootTest(properties = {"settlement.jobs.maintenance-endpoint=true",
-            "settlement.outbox.relay-interval-ms=3600000", "settlement.recovery.interval-ms=3600000"})
+            "settlement.outbox.relay-interval-ms=3600000", "settlement.outbox.relay-initial-delay-ms=3600000",
+            "settlement.recovery.interval-ms=3600000"})
     @AutoConfigureMockMvc
     class ScheduledMaintenance {
         @Autowired MockMvc mvc;
