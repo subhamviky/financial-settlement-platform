@@ -24,7 +24,11 @@ verified_by = [
 [[invariant]]
 id = "I-3"
 enforced_by = ["settlement-service/src/main/java/com/subhamviky/settlement/ledger/LedgerService.java#entries.save"]
-gap = "No test asserts that entries are never updated or deleted. The ledger code only inserts entries (reversals are new entries), and there is no database-level guard such as a trigger."
+verified_by = [
+  "settlement-service/src/test/java/com/subhamviky/settlement/LedgerAppendOnlyTests.java#aCompensationAddsReversalEntriesAndLeavesTheOriginalPostingsAsTheyWere",
+  "settlement-service/src/test/java/com/subhamviky/settlement/LedgerAppendOnlyTests.java#aLedgerEntryOffersNoWayToChangeItsFields",
+]
+note = "Verified at service level: compensation and replay leave existing rows unchanged and the entity has no mutator. The database does not refuse an UPDATE or DELETE (no trigger or revoked privilege); adding that guard is a design decision, not made here."
 
 [[invariant]]
 id = "I-4"
