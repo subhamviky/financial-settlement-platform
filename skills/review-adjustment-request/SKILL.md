@@ -37,6 +37,6 @@ description: Review a proposed write-off or refund on a completed settlement and
 - [Governed agent design (E2A skill)](https://github.com/subhamviky/e2a-framework/blob/main/skills/design-governed-agent/SKILL.md)
 
 ## Evidence
-Proposed skill behavior (unvalidated). The limits, locking and approval path are documented and tested in the services; the skill itself has not yet been evaluated on an agent host.
+Proposed skill behavior (unvalidated). The limits, locking and approval path are documented and tested in the services; an initial activation check on one host and model has been run (see [the evaluation](../EVALUATION.md)), but the quality of the advice has not been validated.
 
 Example prompts that should activate it: "Can this write-off go for approval?"; "Why was this refund refused?" Prompts that should not: "Post the adjustment now."; "Summarize this contract."

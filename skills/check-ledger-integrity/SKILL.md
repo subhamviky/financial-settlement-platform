@@ -38,6 +38,6 @@ description: Review a settlement request, its outcome or a proposed ledger chang
 - [The calibration principle](https://github.com/subhamviky/e2a-framework/blob/main/reference/calibration-principle.md)
 
 ## Evidence
-Proposed skill behavior (unvalidated). The invariants and their enforcement are documented in the design and covered by the service's tests and CI; the skill itself has not yet been evaluated on an agent host.
+Proposed skill behavior (unvalidated). The invariants and their enforcement are documented in the design and covered by the service's tests and CI; an initial activation check on one host and model has been run (see [the evaluation](../EVALUATION.md)), but the quality of the advice has not been validated.
 
 Example prompts that should activate it: "Here are the entries for this settlement; do they balance and is the status legal?"; "Does this ledger change keep entries append-only?" Prompts that should not: "Approve this write-off."; "Which cloud should this run on?"

@@ -62,7 +62,7 @@ Verified in CI (`settlement-ci`) on every push: the Java and Python test suites,
 
 ## Skills
 
-Three advisory, read-only [skills](skills/README.md) turn the financial controls this project implements into reusable procedures: [`check-ledger-integrity`](skills/check-ledger-integrity/SKILL.md), [`review-adjustment-request`](skills/review-adjustment-request/SKILL.md) and [`distinguish-duplicate-from-revision`](skills/distinguish-duplicate-from-revision/SKILL.md). They are proposed and not yet evaluated on an agent host; the controls themselves stay in the service and its tests.
+Three advisory, read-only [skills](skills/README.md) turn the financial controls this project implements into reusable procedures: [`check-ledger-integrity`](skills/check-ledger-integrity/SKILL.md), [`review-adjustment-request`](skills/review-adjustment-request/SKILL.md) and [`distinguish-duplicate-from-revision`](skills/distinguish-duplicate-from-revision/SKILL.md). They are proposed: an initial activation check has been run, but the quality of their advice is not validated; the controls themselves stay in the service and its tests.
 
 ## Branches and tags
 
