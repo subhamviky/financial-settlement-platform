@@ -1,0 +1,22 @@
+name: skills-ci
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "tools/validate_skills.py", ".github/workflows/skills-ci.yml"]
+  pull_request:
+    paths: ["skills/**", "tools/validate_skills.py", ".github/workflows/skills-ci.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate the skills (structure only)
+        run: python tools/validate_skills.py

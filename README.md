@@ -60,6 +60,10 @@ The full HLD and LLD of both services, with diagrams and a PDF copy, is in [`doc
 
 Verified in CI (`settlement-ci`) on every push: the Java and Python test suites, the event contract against real events, and Terraform `fmt`/`validate`/`test`. The three projects also run together in the `landscape-demo` workflow of order-to-cash-agentic-ai. This is an architecture reference implementation: it has not been deployed or load-tested, and it makes no production claims.
 
+## Skills
+
+Three advisory, read-only [skills](skills/README.md) turn the financial controls this project implements into reusable procedures: [`check-ledger-integrity`](skills/check-ledger-integrity/SKILL.md), [`review-adjustment-request`](skills/review-adjustment-request/SKILL.md) and [`distinguish-duplicate-from-revision`](skills/distinguish-duplicate-from-revision/SKILL.md). They are proposed and not yet evaluated on an agent host; the controls themselves stay in the service and its tests.
+
 ## Branches and tags
 
 | Branch / tag | Purpose |
