@@ -42,7 +42,10 @@ verified_by = [
 [[invariant]]
 id = "I-6"
 enforced_by = ["settlement-service/src/main/java/com/subhamviky/settlement/settlement/Settlement.java#moveTo"]
-gap = "No test attempts an illegal transition and expects a refusal. Legal transitions are exercised by every flow test."
+verified_by = [
+  "settlement-service/src/test/java/com/subhamviky/settlement/settlement/SettlementTransitionTests.java#everyPairOfStatesIsLegalOnlyIfTheStateMachineListsIt",
+  "settlement-service/src/test/java/com/subhamviky/settlement/settlement/SettlementTransitionTests.java#anIllegalTransitionIsRefusedAndLeavesTheStatusUnchanged",
+]
 
 [[invariant]]
 id = "I-7"
