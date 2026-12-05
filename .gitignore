@@ -21,3 +21,4 @@ Thumbs.db
 # Terraform working directories
 .terraform/
 .terraform.lock.hcl
+__pycache__/
