@@ -1,0 +1,66 @@
+# Links from each invariant to where it is enforced and which tests verify it.
+# The statement of each invariant is the table in the design document; this file holds no prose rule of its own.
+# tools/validate_specs.py checks that every ID in that table is here, that every link resolves, and that an
+# invariant without a test says why (gap).
+design_doc = "docs/design/SETTLEMENT_PLATFORM_DESIGN.md"
+
+[[invariant]]
+id = "I-1"
+enforced_by = ["settlement-service/src/main/resources/db/migration/V1__settlement_schema.sql#idempotency_record"]
+verified_by = [
+  "settlement-service/src/test/java/com/subhamviky/settlement/SettlementFlowTests.java#ac2_retryWithTheSameKeyReplaysAndDoesNotPostTwice",
+  "settlement-service/src/test/java/com/subhamviky/settlement/SettlementFlowTests.java#ac3_sameKeyWithDifferentContentIsAConflict",
+  "settlement-service/src/test/java/com/subhamviky/settlement/CrashedRequestReplayTests.java#aRetryAfterACrashReplaysTheOutcomeThatRecoveryRecorded",
+]
+
+[[invariant]]
+id = "I-2"
+enforced_by = ["settlement-service/src/main/java/com/subhamviky/settlement/ledger/LedgerService.java#isBalanced"]
+verified_by = [
+  "settlement-service/src/test/java/com/subhamviky/settlement/SettlementFlowTests.java#ac1_aValidSettlementCompletesAndMovesMoneyOnce",
+  "settlement-service/src/test/java/com/subhamviky/settlement/SettlementFlowTests.java#ac6_aClearingDeclineIsCompensatedAndTheLedgerStaysBalanced",
+]
+
+[[invariant]]
+id = "I-3"
+enforced_by = ["settlement-service/src/main/java/com/subhamviky/settlement/ledger/LedgerService.java#entries.save"]
+gap = "No test asserts that entries are never updated or deleted. The ledger code only inserts entries (reversals are new entries), and there is no database-level guard such as a trigger."
+
+[[invariant]]
+id = "I-4"
+enforced_by = ["settlement-service/src/main/java/com/subhamviky/settlement/settlement/SubmitSettlementCommandService.java#APPROVED"]
+verified_by = ["settlement-service/src/test/java/com/subhamviky/settlement/SettlementFlowTests.java#ac4_thePolicyGateFailsClosedBeforeMoneyMoves"]
+
+[[invariant]]
+id = "I-5"
+enforced_by = ["settlement-service/src/main/java/com/subhamviky/settlement/outbox/OutboxWriter.java#class OutboxWriter"]
+verified_by = [
+  "settlement-service/src/test/java/com/subhamviky/settlement/CloudRunOutboxTests.java#theEventsOfARequestArePublishedBeforeItEnds",
+  "settlement-service/src/test/java/com/subhamviky/settlement/StuckSettlementRecoveryTests.java#theRequestFinishingAfterRecoveryReturnsTheOutcomeAndWritesNoSecondEvent",
+]
+
+[[invariant]]
+id = "I-6"
+enforced_by = ["settlement-service/src/main/java/com/subhamviky/settlement/settlement/Settlement.java#moveTo"]
+gap = "No test attempts an illegal transition and expects a refusal. Legal transitions are exercised by every flow test."
+
+[[invariant]]
+id = "I-7"
+enforced_by = [
+  "settlement-service/src/main/java/com/subhamviky/settlement/settlement/SettlementRepository.java#OPTIMISTIC_FORCE_INCREMENT",
+  "settlement-service/src/main/java/com/subhamviky/settlement/adjustment/PostAdjustmentCommandService.java#class PostAdjustmentCommandService",
+]
+verified_by = ["settlement-service/src/test/java/com/subhamviky/settlement/AdjustmentFlowTests.java#ac20_writeOffsOfOneSettlementStayWithinTheLimit"]
+
+[[invariant]]
+id = "I-8"
+enforced_by = ["audit-ai-service/src/audit_ai_service/services/audit_service.py#claim"]
+verified_by = [
+  "audit-ai-service/tests/test_audit_flow.py#test_each_event_is_processed_once_even_if_delivered_again",
+  "audit-ai-service/tests/test_shared_state.py#test_an_event_is_audited_once_across_replicas",
+]
+
+[[invariant]]
+id = "I-9"
+enforced_by = ["audit-ai-service/src/audit_ai_service/services/audit_service.py#_confirmed"]
+verified_by = ["audit-ai-service/tests/test_audit_flow.py#test_flag_requires_confirmation_from_the_system_of_record"]

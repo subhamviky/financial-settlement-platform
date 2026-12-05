@@ -1,0 +1,104 @@
+# Links from each use case (UC) and business rule (BR) in the requirements document to the acceptance criteria that
+# verify it, the invariants it relies on and the code that implements it. IDs and wording live in the requirements
+# document; this file only links them. tools/validate_specs.py checks that every UC and BR is here and every link resolves.
+requirements_doc = "docs/requirements/REQUIREMENTS.md"
+test_roots = ["settlement-service/src/test", "audit-ai-service/tests"]
+
+[[requirement]]
+id = "UC-1"
+acceptance = ["AC-1", "AC-4", "AC-5", "AC-6"]
+invariants = ["I-2", "I-4"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/settlement/SubmitSettlementCommandService.java#APPROVED"]
+
+[[requirement]]
+id = "UC-2"
+acceptance = ["AC-2", "AC-3"]
+invariants = ["I-1"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/api/SettlementController.java#class SettlementController"]
+
+[[requirement]]
+id = "UC-3"
+acceptance = ["AC-1", "AC-8"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/api/SettlementController.java#class SettlementController"]
+
+[[requirement]]
+id = "UC-4"
+acceptance = ["AC-7"]
+invariants = ["I-5"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/outbox/OutboxWriter.java#class OutboxWriter"]
+
+[[requirement]]
+id = "UC-5"
+acceptance = ["AC-9", "AC-12", "AC-13"]
+invariants = ["I-8", "I-9"]
+implemented_by = ["audit-ai-service/src/audit_ai_service/services/audit_service.py#_confirmed"]
+
+[[requirement]]
+id = "UC-6"
+acceptance = ["AC-10", "AC-14", "AC-16"]
+implemented_by = ["audit-ai-service/src/audit_ai_service/services/audit_service.py#_confirmed"]
+
+[[requirement]]
+id = "BR-1"
+acceptance = ["AC-8"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/api/SettlementController.java#class SettlementController"]
+
+[[requirement]]
+id = "BR-2"
+acceptance = ["AC-4"]
+invariants = ["I-4"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/settlement/SubmitSettlementCommandService.java#APPROVED"]
+
+[[requirement]]
+id = "BR-3"
+acceptance = ["AC-5"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/settlement/SubmitSettlementCommandService.java#class SubmitSettlementCommandService"]
+
+[[requirement]]
+id = "BR-4"
+acceptance = ["AC-1", "AC-6"]
+invariants = ["I-2", "I-3"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/ledger/LedgerService.java#isBalanced"]
+
+[[requirement]]
+id = "BR-5"
+acceptance = ["AC-6"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/settlement/SettlementSaga.java#class SettlementSaga"]
+
+[[requirement]]
+id = "BR-6"
+acceptance = ["AC-6"]
+invariants = ["I-2"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/ledger/LedgerService.java#REVERSAL"]
+
+[[requirement]]
+id = "BR-7"
+acceptance = ["AC-1", "AC-7"]
+invariants = ["I-5"]
+implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/outbox/OutboxWriter.java#class OutboxWriter"]
+
+[[requirement]]
+id = "BR-8"
+acceptance = ["AC-15"]
+implemented_by = ["audit-ai-service/src/audit_ai_service/services/risk_rules.py"]
+
+[[requirement]]
+id = "BR-9"
+acceptance = ["AC-15"]
+implemented_by = ["audit-ai-service/src/audit_ai_service/services/risk_rules.py"]
+
+[[requirement]]
+id = "BR-10"
+acceptance = ["AC-15"]
+implemented_by = ["audit-ai-service/src/audit_ai_service/services/risk_rules.py"]
+
+[[requirement]]
+id = "BR-11"
+acceptance = ["AC-11"]
+invariants = ["I-9"]
+implemented_by = ["audit-ai-service/src/audit_ai_service/services/audit_service.py#_confirmed"]
+
+[[requirement]]
+id = "BR-12"
+acceptance = ["AC-10", "AC-14"]
+implemented_by = ["audit-ai-service/src/audit_ai_service/services/audit_service.py#class AuditService"]
