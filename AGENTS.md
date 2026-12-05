@@ -14,7 +14,7 @@ The deterministic system of record of the order-to-cash landscape: `settlement-s
 | Security, data classification, operations | [docs/engineering/security/](docs/engineering/security/), [docs/engineering/operations/](docs/engineering/operations/) |
 | Event and tool interfaces | [contracts/](contracts/) |
 | Which requirement or invariant is enforced where, and verified by which test? | [specs/](specs/README.md) |
-| Framework rules (lifecycle, idempotency, governed actions) | The E2A framework: [calibration principle](https://github.com/subhamviky/e2a-framework/blob/main/reference/calibration-principle.md) and its design documents |
+| Framework rules (lifecycle, idempotency, governed actions) | The E2A [engineering constitution](https://github.com/subhamviky/e2a-framework/blob/main/docs/constitution.md) (principles C-1 to C-9, each tied to its enforcement), the [calibration principle](https://github.com/subhamviky/e2a-framework/blob/main/reference/calibration-principle.md) and the framework design documents. Applications inherit these principles and may add their own; they may not weaken them. |
 
 If two documents disagree, say so in your change and fix the documentation; do not pick silently. The requirements file is a v1 baseline, and the design document describes the current system.
 
