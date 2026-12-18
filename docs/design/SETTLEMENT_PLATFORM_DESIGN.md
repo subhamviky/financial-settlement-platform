@@ -9,9 +9,13 @@
 | Project | `financial-settlement-platform` — services `settlement-service` and `audit-ai-service` |
 | Document type | Design Document (HLD + LLD) |
 | Author | Subham Gupta, Principal Platform Architect |
-| Source baseline | `subhamviky/financial-settlement-platform` `main` at `a08e39e`:<ul><li>**settlement-service:** Java 21, Spring Boot 3.5.7, about 1,800 lines in 43 classes, Flyway V1–V3, `infra/*.tf`, 11 test classes. Built on **e2a-java 1.9.1** (`e2a-cqrs`, `e2a-spring-jpa`, `e2a-identity`, `e2a-core`).</li><li>**audit-ai-service:** Python 3.12, FastAPI, about 900 lines, `infra/*.tf`, 11 test modules. Built on **E2A v1.9.1** and **e2a-adapters 1.9.1** `[azure]`.</li><li>**Shared:** `capability-oriented-dsa`; `contracts/events/`; `landscape-identity/` (the Entra apps, roles and grants of service-to-service identity, hub design note SI-01).</li></ul> |
+| Original design baseline | `subhamviky/financial-settlement-platform` `main` at `a08e39e`:<ul><li>**settlement-service:** Java 21, Spring Boot 3.5.7, about 1,800 lines in 43 classes, Flyway V1–V3, `infra/*.tf`, 11 test classes. Built on **e2a-java 1.9.1** (`e2a-cqrs`, `e2a-spring-jpa`, `e2a-identity`, `e2a-core`).</li><li>**audit-ai-service:** Python 3.12, FastAPI, about 900 lines, `infra/*.tf`, 11 test modules. Built on **E2A v1.9.1** and **e2a-adapters 1.9.1** `[azure]`.</li><li>**Shared:** `capability-oriented-dsa`; `contracts/events/`; `landscape-identity/` (the Entra apps, roles and grants of service-to-service identity, hub design note SI-01).</li></ul> |
 | Date | 21 November 2026 (E2A v1.9.1 and the release gate's evaluation outcomes; first issue 16 November 2026) |
-| Status | Describes the code on `main`. Section 14 lists where the code and the original requirements differ, and the open gaps. |
+| Status | Current release context follows. The original baseline and historical results remain tied to their revisions. |
+
+## Current implementation and release context
+
+The [settlement service](../../settlement-service/pom.xml) runs Java 21 with the E2A Java v1.11.0 dependencies. The [audit assistant](../../audit-ai-service/pyproject.toml) uses E2A and adapter source v1.11.0 with optional managed providers v0.2.0. The settlement ledger remains authoritative. The audit assistant explains and flags using the existing governed boundary. Settlement-service confirmation is required for a flag, and ledger policy and balanced posting remain deterministic. The separate conversational finance assistant does not change these pins or responsibilities.
 
 ## 1. Introduction
 
