@@ -2,6 +2,10 @@
 
 Newest first. Format: [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 19 December 2026
+### Changed
+- Pin the audit assistant's E2A and adapters to v1.18.0 and optional managed providers to v0.2.7. The findings index re-exports `e2a.PagedIndex`. `build_audit_llm` keeps its simulated rule and delegates profile selection to `e2a.build_profile_llm`. The Java ledger stays on E2A Java v1.11.0.
+
 ## 30 November 2026
 ### Fixed
 - `CloudRunOutboxTests.ScheduledMaintenance` no longer fails at random: the outbox relay's timer ran once at start-up with no initial delay, so it could publish the test's events before the test looked at them. The relay now has `settlement.outbox.relay-initial-delay-ms` (default 0, behaviour unchanged) and the test sets it.
