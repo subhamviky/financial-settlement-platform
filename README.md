@@ -52,6 +52,12 @@ Infrastructure: Azure, as Terraform only (Container Apps, Service Bus, Key Vault
 
 **Its place in the landscape:** [order-to-cash-agentic-ai](https://github.com/subhamviky/order-to-cash-agentic-ai) submits settlements here; [payment-reconciliation-engine](https://github.com/subhamviky/payment-reconciliation-engine) reads the event feed, matches the bank statement against it, and posts accepted write-offs and refunds back to the ledger.
 
+## Shared framework capabilities
+
+The Python audit assistant pins [E2A v1.18.0](https://github.com/subhamviky/e2a-framework/tree/v1.18.0) and optional managed providers v0.2.7. Its [`services/paged_index.py`](audit-ai-service/src/audit_ai_service/services/paged_index.py) is a compatibility re-export of `e2a.PagedIndex`; existing finding keys, page documents and CAS behavior are preserved. [`build_audit_llm`](audit-ai-service/src/audit_ai_service/services/llm.py) delegates profile selection to `e2a.build_profile_llm`, retaining audit-specific simulation rules and lazy provider binding. The Java ledger stays on E2A Java 1.11.0; its authoritative financial and transactional contracts do not change.
+
+[Current framework compatibility guide](https://github.com/subhamviky/e2a-framework/blob/main/docs/adaptive-compatibility.md).
+
 ## Design
 
 The full HLD and LLD of both services, with diagrams and a PDF copy, is in [`docs/design/`](docs/design/SETTLEMENT_PLATFORM_DESIGN.md).
