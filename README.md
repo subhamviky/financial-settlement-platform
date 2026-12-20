@@ -1,5 +1,7 @@
 # Cloud-Native Financial Settlement Platform
 
+**Related concrete-agent implementation reference:** [Business case, use cases, HLD/LLD, security, tests and evidence limits](https://github.com/subhamviky/e2a-managed-providers/blob/main/docs/design/CONCRETE_AGENTS_DESIGN.md). The settlement platform remains authoritative for finance state, idempotency and ledger posting; the concrete-agent reference illustrates read-only investigation and proposals, not autonomous settlement execution.
+
 > The system of record of the Order-to-Cash landscape: money moves between ledger accounts
 > exactly once, the ledger is always balanced, and every outcome is announced as an event.
 > An AI audit service explains risky settlements, but never decides or moves money.
