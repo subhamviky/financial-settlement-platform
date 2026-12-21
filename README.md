@@ -86,3 +86,5 @@ Three advisory, read-only [skills](skills/README.md) turn the financial controls
 | `spike/v1-original` · tag `spike-v1` | The architectural spike, frozen. `spike-v1` is the untouched snapshot. |
 | `pre-g2c-baseline` | An earlier step of the spike (Spring Boot skeletons). Frozen. |
 | `aidlc/settlement-service`, `aidlc/audit-ai-service` | The scaffolds exactly as the AI-DLC pipeline generated them. |
+
+**What building it fed back:** A2C v1.2.0 proved `aidlc-build --upgrade` on the settlement service; A2C v1.7.0 made retries safe by default, so the settlement client declares its call idempotent. See [the services the AI-DLC pipeline scaffolded and what each changed](https://github.com/subhamviky/a2c-framework#used-to-build-the-finance-portfolio-and-what-each-build-changed).
