@@ -1,0 +1,79 @@
+{
+  "base_commit": "facf20b240fab27fdb6f76705c9e0a87a31e604e",
+  "created_at": "2026-12-22T02:13:09Z",
+  "developer": {
+    "email": "noreply@anthropic.com",
+    "name": "Claude",
+    "source": "git-config"
+  },
+  "files": [
+    {
+      "after": "dcab3499551593925b624d2d98a9c1e0a0b48d8d6062b1b74584af1138d2fdc1",
+      "before": null,
+      "path": ".github/instructions/settlement-service.instructions.md"
+    },
+    {
+      "after": "c363323aca93787a2e5c7d9d9d536e76aae1f621417d80bce17dc9b7147fe8bf",
+      "before": null,
+      "path": ".github/workflows/settlement-service-a2c-ci.yml"
+    },
+    {
+      "after": "0ce0e9c779bde5c33aecd94a8360d11289e8a913cc3c18d7f37e2f9975c14894",
+      "before": null,
+      "path": ".github/workflows/settlement-service-ci.yml"
+    },
+    {
+      "after": "bfb32109e634a9185d2eeef898ca8a5e5acb964ad6c56f68d9176418bb6a2170",
+      "before": null,
+      "path": "settlement-service/AGENTS.md"
+    },
+    {
+      "after": "b59267f6e729b2d8e83e04070aa5ace6524792db1f15a31e1392b4b49e72cd6a",
+      "before": null,
+      "path": "settlement-service/CLAUDE.md"
+    },
+    {
+      "after": "92293d3a1284d48179d5255aeb36b4dcde3f14c848cac9e0e975b852bef02a6a",
+      "before": null,
+      "path": "settlement-service/src/main/java/com/subhamviky/settlement/agents/SettlementPolicyAgent.java"
+    },
+    {
+      "after": "c08c417f36f54b460e26755432d7f318154ca9643e747449f4a3121d84ec0ddc",
+      "before": null,
+      "path": "settlement-service/src/main/java/com/subhamviky/settlement/governance/ServiceGovernance.java"
+    },
+    {
+      "after": "c86d547ad4ebb12b03f93cc535924c37c1d0396df155bc6802c42937c03ffc59",
+      "before": null,
+      "path": "settlement-service/src/test/java/com/subhamviky/settlement/agents/SettlementPolicyAgentContractTest.java"
+    }
+  ],
+  "id": "chg-19b36941",
+  "kind": "upgrade",
+  "plan": {
+    "no_longer_generated": [
+      "settlement-service/.github/workflows/a2c-ci.yml",
+      "settlement-service/.github/workflows/ci.yml",
+      "settlement-service/src/main/java/com/subhamviky/settlement/common/E2ABase.java",
+      "settlement-service/src/main/java/com/subhamviky/settlement/generated/SettlementServiceService.java",
+      "settlement-service/src/main/java/com/subhamviky/settlement/service/SettlementPolicyAgent.java"
+    ],
+    "version": {
+      "file": "pom.xml",
+      "from": "0.1.0-SNAPSHOT",
+      "to": "0.1.0-SNAPSHOT"
+    },
+    "yours": [
+      "settlement-service/Dockerfile",
+      "settlement-service/pom.xml"
+    ]
+  },
+  "prompt": null,
+  "prompt_sha256": null,
+  "run": null,
+  "tooling": {
+    "a2c_framework": "1.9.1",
+    "model": "template"
+  },
+  "verification": {}
+}

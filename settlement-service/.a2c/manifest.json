@@ -1,11 +1,14 @@
 {
   "files": {
+    ".github/instructions/settlement-service.instructions.md": "dcab3499551593925b624d2d98a9c1e0a0b48d8d6062b1b74584af1138d2fdc1",
+    ".github/workflows/settlement-service-a2c-ci.yml": "c363323aca93787a2e5c7d9d9d536e76aae1f621417d80bce17dc9b7147fe8bf",
+    ".github/workflows/settlement-service-ci.yml": "0ce0e9c779bde5c33aecd94a8360d11289e8a913cc3c18d7f37e2f9975c14894",
     "settlement-service/.devcontainer/devcontainer.json": "63117d70471c94813dddc94364bdc6b6f37e08b5bb4c304f26676a51c3bab5af",
     "settlement-service/.dockerignore": "099faa94082a424674a59380a24abd232c077140635067039b9b9cce1005527c",
-    "settlement-service/.github/workflows/a2c-ci.yml": "c9bcc904495163d809dd61530c141943070aa2f9097f3ba75de94727cc6b80c8",
-    "settlement-service/.github/workflows/ci.yml": "96b2d64d8fb179419f1fc83f8a105b1371a97e1fe63ea72895cc3dc8e4de3b6d",
     "settlement-service/.gitignore": "5a0ba92dab5622641189e15c3d607219c9cebe7fceddbe43d267210a9accea14",
-    "settlement-service/Dockerfile": "744df5a5b56b68328986c37d05d599bb55ffc7ea9a2fb1f72b984d42b2b0890e",
+    "settlement-service/AGENTS.md": "bfb32109e634a9185d2eeef898ca8a5e5acb964ad6c56f68d9176418bb6a2170",
+    "settlement-service/CLAUDE.md": "b59267f6e729b2d8e83e04070aa5ace6524792db1f15a31e1392b4b49e72cd6a",
+    "settlement-service/Dockerfile": "f1edd996d48b9dab6d5e9e87fea9926898678644b642ed46344220bcb985a3f2",
     "settlement-service/LICENSE": "234f81f1f4c311e423d6ffa91116df4a20e29883e0bb3068298c1c0efe0ad0af",
     "settlement-service/Makefile": "7a0d0da0a2f6d41b72db2ce8234441f9eccfbceda949b087ef33eee144477f5f",
     "settlement-service/README.md": "7288d2b71c5f46aa4d0b81c7c6017bb635eb4c1eb16dfc8484237a72a837d584",
@@ -13,20 +16,54 @@
     "settlement-service/docs/a2c/spec.md": "c7bdf7f41e3e382444fa776df04ef5b85d2bf5b37f5ab6deecb234a0da8683fc",
     "settlement-service/infra/main.tf": "830ead92f2f9d7c5d4703303bb198b788b2190ca4bcd8e327b52038321da18f7",
     "settlement-service/infra/tests/azure.tftest.hcl": "49cbd951eef04528ee28b2922771e49881f4555aacda8131127aca67f405eb06",
-    "settlement-service/pom.xml": "30feb802eec3a463e2e5b6635077ea57da2d7fc4b297394b122a8850f4763ae3",
+    "settlement-service/pom.xml": "f6dc9c82c283f1d808c0f76137b06e17ab9be9ccfc4cb89907b5f7497c82c062",
     "settlement-service/src/main/java/com/subhamviky/settlement/Application.java": "4358477561ac447daf67759d874ea92be8e3fe675ec95c9d7d736b28dbe408e4",
-    "settlement-service/src/main/java/com/subhamviky/settlement/common/E2ABase.java": "05cd38e3c4ed9c1c01e2ffa664c4c87dea3740f64c18364032c47332e19194b8",
+    "settlement-service/src/main/java/com/subhamviky/settlement/agents/SettlementPolicyAgent.java": "92293d3a1284d48179d5255aeb36b4dcde3f14c848cac9e0e975b852bef02a6a",
     "settlement-service/src/main/java/com/subhamviky/settlement/generated/NfrSupport.java": "4853d4601735282c1e855f47d3a43234af20a3503ad2bebae2a2ef225c1c5c5b",
     "settlement-service/src/main/java/com/subhamviky/settlement/generated/Observability.java": "3f5cfd47220671485d7c237852bd2eed7bd5dd7326ada50e07b43f4c2f5da73b",
-    "settlement-service/src/main/java/com/subhamviky/settlement/generated/SettlementServiceService.java": "26f73242d2743bf2ca5a6840b0b390d73355cd69e4c1a68ef8d22101a42597f5",
-    "settlement-service/src/main/java/com/subhamviky/settlement/service/SettlementPolicyAgent.java": "376e3368619746d3d7ddf578aa001a714a0efc56bf0d2b665aa1f356bbb259e9",
+    "settlement-service/src/main/java/com/subhamviky/settlement/governance/ServiceGovernance.java": "c08c417f36f54b460e26755432d7f318154ca9643e747449f4a3121d84ec0ddc",
     "settlement-service/src/main/resources/application-dev.yml": "17aced484c0ff4385574f85acdb242c7854301fd3616c721e3a6cc552d4f674e",
     "settlement-service/src/main/resources/application-prod.yml": "0cc8005fbe642475ef8806ae478e3dd1484be10725aa8fb39a45a914f0dd4546",
     "settlement-service/src/main/resources/application.yml": "61826f7b0b97afaf4adee3af6f8c3a52cd7b4b3bead00b565b4152e55b25730a",
     "settlement-service/src/test/java/com/subhamviky/settlement/ApplicationTests.java": "426223f13f06b36ecf06fa90d6e8fdee905285593a4cf09aa516fae5ddb24102",
-    "settlement-service/src/test/java/com/subhamviky/settlement/HealthEndpointTests.java": "759c017db602bf5a780a7a9c226eaef14965048279c427129680052e34b9dda7"
+    "settlement-service/src/test/java/com/subhamviky/settlement/HealthEndpointTests.java": "759c017db602bf5a780a7a9c226eaef14965048279c427129680052e34b9dda7",
+    "settlement-service/src/test/java/com/subhamviky/settlement/agents/SettlementPolicyAgentContractTest.java": "c86d547ad4ebb12b03f93cc535924c37c1d0396df155bc6802c42937c03ffc59"
   },
   "generator": "a2c-framework",
+  "origins": {
+    ".github/instructions/settlement-service.instructions.md": {
+      "change_id": "chg-19b36941",
+      "origin": "generated"
+    },
+    ".github/workflows/settlement-service-a2c-ci.yml": {
+      "change_id": "chg-19b36941",
+      "origin": "generated"
+    },
+    ".github/workflows/settlement-service-ci.yml": {
+      "change_id": "chg-19b36941",
+      "origin": "generated"
+    },
+    "settlement-service/AGENTS.md": {
+      "change_id": "chg-19b36941",
+      "origin": "generated"
+    },
+    "settlement-service/CLAUDE.md": {
+      "change_id": "chg-19b36941",
+      "origin": "generated"
+    },
+    "settlement-service/src/main/java/com/subhamviky/settlement/agents/SettlementPolicyAgent.java": {
+      "change_id": "chg-19b36941",
+      "origin": "generated"
+    },
+    "settlement-service/src/main/java/com/subhamviky/settlement/governance/ServiceGovernance.java": {
+      "change_id": "chg-19b36941",
+      "origin": "generated"
+    },
+    "settlement-service/src/test/java/com/subhamviky/settlement/agents/SettlementPolicyAgentContractTest.java": {
+      "change_id": "chg-19b36941",
+      "origin": "generated"
+    }
+  },
   "request": {
     "a2c_sdlc": {
       "enabled": true,
@@ -58,6 +95,7 @@
       "platform": "azure",
       "project_name": "settlement-service",
       "project_type": "spring_boot",
+      "repository_layout": "monorepo",
       "runtime": "java",
       "runtime_version": "21",
       "source": "inline",
@@ -74,5 +112,5 @@
     },
     "tenant_id": "settlement"
   },
-  "version": "1.2.0"
+  "version": "1.9.1"
 }
