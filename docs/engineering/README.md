@@ -4,7 +4,7 @@ The design document says what the platform is; these say why it is that way, how
 
 | Area | Document |
 |---|---|
-| Decisions | [ADRs](adr/README.md) (14) |
+| Decisions | [ADRs](adr/README.md) (15) |
 | Learning from failure | [Post-incident reviews](postmortems/README.md) |
 | Security | [Threat model](security/threat-model.md), [data classification](security/data-classification.md) |
 | Reliability | [SLOs](operations/slo-and-error-budget.md), [incident response](operations/incident-response.md), [disaster recovery](operations/disaster-recovery.md) |
