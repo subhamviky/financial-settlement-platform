@@ -1,12 +1,15 @@
 {
   "files": {
+    ".github/instructions/audit-ai-service.instructions.md": "00278e25b43c6a89c05134dc2d741707108ca0330dc1c13e6194f3412e3eb1da",
+    ".github/workflows/audit-ai-service-a2c-ci.yml": "8b5474ed17160ed59647602e0bf009aec685ea997bdfe6e758ea472faaf93386",
+    ".github/workflows/audit-ai-service-ci.yml": "080ddef116b207f9e685077cae0aa71cef991ab7f48f8b530262b89f5375a96a",
     "audit-ai-service/.devcontainer/devcontainer.json": "403bb0dbadbfb10de7af10020bf542cb04aa697d6bb76bc3b6bb75058ec80aa3",
     "audit-ai-service/.dockerignore": "68037e5d506c8e78f3e283483bf9f8129ad72e8a6b791fa6b43a5062941fa7e0",
     "audit-ai-service/.env.example": "9a06b9e4185a4215e328604d4b684618f08183402b1500611a73fe4684cdc6e1",
     "audit-ai-service/.gitattributes": "05ef65504fbba693a90ab3798e7a6ac91fbde811ef18d6bba09ee62db7d60c59",
-    "audit-ai-service/.github/workflows/a2c-ci.yml": "31486449eb7071e8c01050d0632ee0e2ade83f18cebdc856c5d428996363a131",
-    "audit-ai-service/.github/workflows/ci.yml": "d2b370974be6257e6ef134076ff01f75c3a460d5485cab2f3b510411875f461c",
     "audit-ai-service/.gitignore": "f0800dcf1de617ff2881419f8f054dc42ab49d3ab038f67f645d99baf642b018",
+    "audit-ai-service/AGENTS.md": "e44086a903aa93e9b72785cfce6609bda7bb056d5e7e0144c8a8e5a3e7bb09b6",
+    "audit-ai-service/CLAUDE.md": "b8f8e5b59081ea117fe7475f41e3cdcb965c180617c49b3d6d634013bcdd1bac",
     "audit-ai-service/Dockerfile": "4f346c2c178849b3f88120194afb75301ff39555bb1e0e25ca75e66b01f31993",
     "audit-ai-service/LICENSE": "33a4a5fe48853935a5da29241cf6224c8a08f2d3fd83dc835cb9b951a46f76a8",
     "audit-ai-service/Makefile": "60b66136de5112b165bd86e9d7ded1a71a0a035291e177e1041041c99feca538",
@@ -17,22 +20,83 @@
     "audit-ai-service/infra/tests/azure.tftest.hcl": "49cbd951eef04528ee28b2922771e49881f4555aacda8131127aca67f405eb06",
     "audit-ai-service/pyproject.toml": "cf04d1525be398231628f656d7276e156fdbf2c19b070e60061943beb9c83024",
     "audit-ai-service/src/audit_ai_service/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "audit-ai-service/src/audit_ai_service/agents/settlement_audit_agent.py": "e6242f4a7c5baeeaba1e795d81411c8700fae5a853f8410b8c25c47987d2c9a7",
+    "audit-ai-service/src/audit_ai_service/agents/__init__.py": "a26fac8729dcadd29995ad56ff4b894bdb96d5796a31d0b61a5db92b8aee0cef",
+    "audit-ai-service/src/audit_ai_service/agents/settlement_audit_agent.py": "20ef0e493075eb8d4f640786c4d5a8aa367f7afc2de88de2eb873401e7425022",
     "audit-ai-service/src/audit_ai_service/config/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "audit-ai-service/src/audit_ai_service/contracts/__init__.py": "3055b81c76a99d49bcdab6bdab080938fc04c6226e6e96ad570f9ebf69655d62",
     "audit-ai-service/src/audit_ai_service/contracts/settlement_event.py": "cbec6ccba6e102e659486a42d0db2844ee41deed4e345ab15006484a793490fe",
-    "audit-ai-service/src/audit_ai_service/generated/nfr.py": "a2f68e586608cba3bc5df3b6db8b33572203b59f8f4f7a9412cea0a98c3e50b5",
+    "audit-ai-service/src/audit_ai_service/generated/nfr.py": "9b115d0dfb863b0e98dc29ebc7cdc927273b723f29d884b65a587a5bf69a2835",
     "audit-ai-service/src/audit_ai_service/generated/observability.py": "604ae787302fae5b911f72f1649e85527f7f7102b836f8345f192f6cb934d9aa",
-    "audit-ai-service/src/audit_ai_service/generated/service.py": "b5f00af194d6d9da87b714da71c86e0d4f48445d8b612738c40d71a4e28d6a84",
     "audit-ai-service/src/audit_ai_service/main.py": "d88d828795ebe55b6c9916058937a062c5aee9d8cb75d8fa1e6daba530a81b14",
     "audit-ai-service/src/audit_ai_service/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "audit-ai-service/src/audit_ai_service/routers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "audit-ai-service/src/audit_ai_service/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit-ai-service/src/audit_ai_service/services/bindings.py": "67cc7718801955b6a24741fb4e15307d2d39abf993ed8c17ab5ba8683cfc98e2",
+    "audit-ai-service/src/audit_ai_service/services/validation.py": "071689a59b77cca909e6ebeeab6d9060031c5f26187ea0b61a555ecbd68d57e6",
     "audit-ai-service/src/audit_ai_service/tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit-ai-service/src/audit_ai_service/tools/catalog.py": "3bc65c39c0da975746d6a80d2a5116b275013353327cb262e6dcf061792d76ce",
+    "audit-ai-service/tests/test_agents_contract.py": "41b7e6de7722a8a621ac2efa793d9dd2da8c9ef10cdcaea6d3f1311ae0c21cc0",
+    "audit-ai-service/tests/test_bindings.py": "1a2baeee41f140c641deeaab1b285278d22a844dab5982342abf49cceb213679",
+    "audit-ai-service/tests/test_conformance.py": "fdba6c66413ce60f90401347927d855323586132c05cd43375f9e5d1f8d9ab51",
     "audit-ai-service/tests/test_contracts.py": "744b6917e3609c0581714ac0bacb3b0a18733b6bab88e667f9da65c9d868715f",
-    "audit-ai-service/tests/test_health.py": "03d068b432d078b9ec56d5f95d605e53da0324f068042969aff75d4fa7c0985f"
+    "audit-ai-service/tests/test_health.py": "03d068b432d078b9ec56d5f95d605e53da0324f068042969aff75d4fa7c0985f",
+    "audit-ai-service/tests/test_nfr_contract.py": "172dad6f9f4a687f5f3af6a2bba9cc8bece80030d8fedae6abef8c48e7c3cc6c"
   },
   "generator": "a2c-framework",
+  "origins": {
+    ".github/instructions/audit-ai-service.instructions.md": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    ".github/workflows/audit-ai-service-a2c-ci.yml": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    ".github/workflows/audit-ai-service-ci.yml": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/AGENTS.md": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/CLAUDE.md": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/src/audit_ai_service/agents/__init__.py": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/src/audit_ai_service/services/bindings.py": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/src/audit_ai_service/services/validation.py": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/src/audit_ai_service/tools/catalog.py": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/tests/test_agents_contract.py": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/tests/test_bindings.py": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/tests/test_conformance.py": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    },
+    "audit-ai-service/tests/test_nfr_contract.py": {
+      "change_id": "chg-652896c3",
+      "origin": "generated"
+    }
+  },
   "request": {
     "a2c_sdlc": {
       "contracts": [
@@ -60,6 +124,7 @@
       "platform": "azure",
       "project_name": "audit-ai-service",
       "project_type": "fastapi_microservice",
+      "repository_layout": "monorepo",
       "runtime": "python",
       "runtime_version": "3.12",
       "source": "inline"
@@ -76,5 +141,5 @@
     },
     "tenant_id": "settlement"
   },
-  "version": "1.2.0"
+  "version": "1.9.1"
 }

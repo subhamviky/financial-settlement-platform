@@ -1,0 +1,37 @@
+name: aidlc-verify
+
+# The AI-DLC gate on every pull request, whoever wrote it (a person, aidlc-change or a managed
+# coding agent): path rules, compile, E2A conformance against the base, secret scan, A2C critic.
+# A maintainer's allowance for one pull request: the labels aidlc:allow-infra and
+# aidlc:regeneration (an A2C upgrade). Tests stay in settlement-ci.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  settlement-service:
+    # a2c-framework main at the merge of aidlc-verify (unreleased; move to the release tag once tagged)
+    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@156d8504b76c18ab8634b3337fd011c074d224e5
+    with:
+      project: settlement-service
+      a2c_ref: 156d8504b76c18ab8634b3337fd011c074d224e5
+      allow_infra: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:allow-infra') }}
+      allow_regeneration: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:regeneration') }}
+      # A changed .java file is compiled with Maven: Java 21 and the pinned E2A Java libraries, as settlement-ci does.
+      install_command: >-
+        echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV" &&
+        export JAVA_HOME="$JAVA_HOME_21_X64" &&
+        E2A="v$(sed -n 's:.*<e2a.version>\(.*\)</e2a.version>.*:\1:p' settlement-service/pom.xml)" &&
+        git clone -q --depth 1 --branch "$E2A" https://github.com/subhamviky/e2a-framework.git "$RUNNER_TEMP/e2a" &&
+        mvn -B -q -f "$RUNNER_TEMP/e2a/java/pom.xml" install -DskipTests
+
+  audit-ai-service:
+    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@156d8504b76c18ab8634b3337fd011c074d224e5
+    with:
+      project: audit-ai-service
+      a2c_ref: 156d8504b76c18ab8634b3337fd011c074d224e5
+      allow_infra: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:allow-infra') }}
+      allow_regeneration: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:regeneration') }}
