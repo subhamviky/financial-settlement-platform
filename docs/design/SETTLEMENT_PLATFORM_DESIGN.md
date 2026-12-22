@@ -466,7 +466,7 @@ AI-DLC generated the scaffold of `settlement-service` and `audit-ai-service`; th
 
 Both services upgraded from A2C 1.2.0 with no file replaced. Three kinds of generated file were left out, with the reason in the commit: a second, unfinished `SettlementPolicyAgent` in an `agents` package (the completed agent and its contract test stay in `service`), an empty `ServiceGovernance`, and an NFR contract test for `generated/nfr.py`, which the audit service had deleted. The audit service's generated agent contract test was adapted so the agent gets its policy pipeline and a flagged settlement. For `settlement-service` the gate installs Java 21 and the pinned E2A Java libraries, so a changed `.java` file is compiled with Maven.
 
-The same gate was trialled on the payment reconciliation engine on 21 December 2026 (synthetic data, CI): one pull request held for the label, one passed and one failed because it added a dependency. That proves the gate's rules, not the quality of any coding agent's changes. The A2C version that provides the gate is merged but not yet released, so the workflow is pinned to a commit. See [ADR 0015](../engineering/adr/0015-every-pull-request-runs-the-aidlc-verify-gate.md).
+The same gate was trialled on the payment reconciliation engine on 21 December 2026 (synthetic data, CI): one pull request held for the label, one passed and one failed because it added a dependency. That proves the gate's rules, not the quality of any coding agent's changes. A2C v1.10.0 provides the gate, and the workflow is pinned to that release. See [ADR 0015](../engineering/adr/0015-every-pull-request-runs-the-aidlc-verify-gate.md).
 
 ## 14. Gaps, Deviations and Backlog
 
