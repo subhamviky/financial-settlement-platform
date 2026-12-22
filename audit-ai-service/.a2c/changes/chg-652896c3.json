@@ -1,0 +1,101 @@
+{
+  "base_commit": "4e98600c4a56e60e7711cd4f9b465ec5c069c926",
+  "created_at": "2026-12-22T02:13:09Z",
+  "developer": {
+    "email": "noreply@anthropic.com",
+    "name": "Claude",
+    "source": "git-config"
+  },
+  "files": [
+    {
+      "after": "00278e25b43c6a89c05134dc2d741707108ca0330dc1c13e6194f3412e3eb1da",
+      "before": null,
+      "path": ".github/instructions/audit-ai-service.instructions.md"
+    },
+    {
+      "after": "8b5474ed17160ed59647602e0bf009aec685ea997bdfe6e758ea472faaf93386",
+      "before": null,
+      "path": ".github/workflows/audit-ai-service-a2c-ci.yml"
+    },
+    {
+      "after": "080ddef116b207f9e685077cae0aa71cef991ab7f48f8b530262b89f5375a96a",
+      "before": null,
+      "path": ".github/workflows/audit-ai-service-ci.yml"
+    },
+    {
+      "after": "e44086a903aa93e9b72785cfce6609bda7bb056d5e7e0144c8a8e5a3e7bb09b6",
+      "before": null,
+      "path": "audit-ai-service/AGENTS.md"
+    },
+    {
+      "after": "b8f8e5b59081ea117fe7475f41e3cdcb965c180617c49b3d6d634013bcdd1bac",
+      "before": null,
+      "path": "audit-ai-service/CLAUDE.md"
+    },
+    {
+      "after": "a26fac8729dcadd29995ad56ff4b894bdb96d5796a31d0b61a5db92b8aee0cef",
+      "before": null,
+      "path": "audit-ai-service/src/audit_ai_service/agents/__init__.py"
+    },
+    {
+      "after": "67cc7718801955b6a24741fb4e15307d2d39abf993ed8c17ab5ba8683cfc98e2",
+      "before": null,
+      "path": "audit-ai-service/src/audit_ai_service/services/bindings.py"
+    },
+    {
+      "after": "071689a59b77cca909e6ebeeab6d9060031c5f26187ea0b61a555ecbd68d57e6",
+      "before": null,
+      "path": "audit-ai-service/src/audit_ai_service/services/validation.py"
+    },
+    {
+      "after": "3bc65c39c0da975746d6a80d2a5116b275013353327cb262e6dcf061792d76ce",
+      "before": null,
+      "path": "audit-ai-service/src/audit_ai_service/tools/catalog.py"
+    },
+    {
+      "after": "41b7e6de7722a8a621ac2efa793d9dd2da8c9ef10cdcaea6d3f1311ae0c21cc0",
+      "before": null,
+      "path": "audit-ai-service/tests/test_agents_contract.py"
+    },
+    {
+      "after": "1a2baeee41f140c641deeaab1b285278d22a844dab5982342abf49cceb213679",
+      "before": null,
+      "path": "audit-ai-service/tests/test_bindings.py"
+    },
+    {
+      "after": "fdba6c66413ce60f90401347927d855323586132c05cd43375f9e5d1f8d9ab51",
+      "before": null,
+      "path": "audit-ai-service/tests/test_conformance.py"
+    },
+    {
+      "after": "172dad6f9f4a687f5f3af6a2bba9cc8bece80030d8fedae6abef8c48e7c3cc6c",
+      "before": null,
+      "path": "audit-ai-service/tests/test_nfr_contract.py"
+    }
+  ],
+  "id": "chg-652896c3",
+  "kind": "upgrade",
+  "plan": {
+    "no_longer_generated": [
+      "audit-ai-service/.github/workflows/a2c-ci.yml",
+      "audit-ai-service/.github/workflows/ci.yml",
+      "audit-ai-service/src/audit_ai_service/generated/service.py"
+    ],
+    "version": {
+      "file": "pyproject.toml",
+      "from": "0.1.0",
+      "to": "0.1.0"
+    },
+    "yours": [
+      "audit-ai-service/src/audit_ai_service/agents/settlement_audit_agent.py"
+    ]
+  },
+  "prompt": null,
+  "prompt_sha256": null,
+  "run": null,
+  "tooling": {
+    "a2c_framework": "1.9.1",
+    "model": "template"
+  },
+  "verification": {}
+}
