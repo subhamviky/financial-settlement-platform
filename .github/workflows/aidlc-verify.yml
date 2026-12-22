@@ -13,11 +13,11 @@ permissions:
 
 jobs:
   settlement-service:
-    # a2c-framework main at the merge of aidlc-verify (unreleased; move to the release tag once tagged)
-    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@156d8504b76c18ab8634b3337fd011c074d224e5
+    # a2c-framework v1.10.0, the release that adds aidlc-verify
+    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@v1.10.0
     with:
       project: settlement-service
-      a2c_ref: 156d8504b76c18ab8634b3337fd011c074d224e5
+      a2c_ref: v1.10.0
       allow_infra: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:allow-infra') }}
       allow_regeneration: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:regeneration') }}
       # A changed .java file is compiled with Maven: Java 21 and the pinned E2A Java libraries, as settlement-ci does.
@@ -29,9 +29,9 @@ jobs:
         mvn -B -q -f "$RUNNER_TEMP/e2a/java/pom.xml" install -DskipTests
 
   audit-ai-service:
-    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@156d8504b76c18ab8634b3337fd011c074d224e5
+    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@v1.10.0
     with:
       project: audit-ai-service
-      a2c_ref: 156d8504b76c18ab8634b3337fd011c074d224e5
+      a2c_ref: v1.10.0
       allow_infra: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:allow-infra') }}
       allow_regeneration: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:regeneration') }}

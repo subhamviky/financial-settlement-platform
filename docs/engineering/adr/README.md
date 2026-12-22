@@ -20,4 +20,4 @@ Template: [`0000-template.md`](0000-template.md).
 | [0012](0012-retry-circuit-breaker-around-audit-ai-reads.md) | A retry and circuit breaker around audit-ai's reads of settlement-service | Accepted |
 | [0013](0013-5-second-database-connection-timeout-google.md) | A 5-second database connection timeout on Google Cloud | Accepted |
 | [0014](0014-both-clouds-from-configuration-azure-google.md) | Both clouds from configuration: Azure and Google Cloud share the code | Accepted |
-| [0015](0015-every-pull-request-runs-the-aidlc-verify-gate.md) | Every pull request runs the `aidlc-verify` gate; coding agents get standing context | Proposed |
+| [0015](0015-every-pull-request-runs-the-aidlc-verify-gate.md) | Every pull request runs the `aidlc-verify` gate; coding agents get standing context | Accepted |
