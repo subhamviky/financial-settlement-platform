@@ -1,0 +1,126 @@
+{
+  "service": "settlement-service",
+  "note": "Synthetic requests for the published API (api/openapi.json). ApiContractTests checks each against the handler mappings and validates each body with the service's own DTO and Bean Validation, without running a handler. Accounts, amounts and ids are made up. In Google Cloud the calling service is verified by Cloud Run IAM; the tenant header is still required.",
+  "examples": [
+    {
+      "id": "submit",
+      "title": "Settle a payment",
+      "operation": "POST /api/v1/settlements",
+      "summary": "A settlement between two accounts; the idempotency key makes a retry safe.",
+      "headers": {
+        "X-Tenant-Id": "acme",
+        "Idempotency-Key": "settle-2026-11-03-001",
+        "X-Correlation-Id": "corr-demo-1"
+      },
+      "body": {
+        "payerAccount": "ACC-PAYER-1",
+        "payeeAccount": "ACC-PAYEE-1",
+        "amount": 100.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "submit-large",
+      "title": "A settlement policy may reject",
+      "operation": "POST /api/v1/settlements",
+      "summary": "A large amount: the policy agent decides (limits per tenant) and a rejection is a 422 with the violations, never a silent pass.",
+      "headers": {
+        "X-Tenant-Id": "acme",
+        "Idempotency-Key": "settle-2026-11-03-002"
+      },
+      "body": {
+        "payerAccount": "ACC-PAYER-1",
+        "payeeAccount": "ACC-PAYEE-2",
+        "amount": 250000.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "get",
+      "title": "Read a settlement",
+      "operation": "GET /api/v1/settlements/{id}",
+      "summary": "One settlement of this tenant.",
+      "path": {
+        "id": "5b8f0c3e-2a1d-4c7e-9f6a-0d4e8b2c1a93"
+      },
+      "headers": {
+        "X-Tenant-Id": "acme"
+      }
+    },
+    {
+      "id": "balance",
+      "title": "An account's balance",
+      "operation": "GET /api/v1/accounts/{id}/balance",
+      "summary": "Derived from the ledger entries.",
+      "path": {
+        "id": "ACC-PAYEE-1"
+      },
+      "headers": {
+        "X-Tenant-Id": "acme"
+      }
+    },
+    {
+      "id": "write-off",
+      "title": "Write off a short payment",
+      "operation": "POST /api/v1/settlements/{id}/adjustments",
+      "summary": "The reconciliation engine posts an approved write-off for a bank line that arrived 0.80 short.",
+      "path": {
+        "id": "5b8f0c3e-2a1d-4c7e-9f6a-0d4e8b2c1a93"
+      },
+      "headers": {
+        "X-Tenant-Id": "acme",
+        "Idempotency-Key": "adj-STMT-2026-11-04-001"
+      },
+      "body": {
+        "type": "WRITE_OFF",
+        "amount": 0.8,
+        "reason": "Bank line STMT-2026-11-04-001 short by 0.80; write-off approved",
+        "reference": "STMT-2026-11-04-001"
+      }
+    },
+    {
+      "id": "refund",
+      "title": "Refund a duplicate payment",
+      "operation": "POST /api/v1/settlements/{id}/adjustments",
+      "summary": "A payment received twice: the duplicate returns from the payee to the payer.",
+      "path": {
+        "id": "5b8f0c3e-2a1d-4c7e-9f6a-0d4e8b2c1a93"
+      },
+      "headers": {
+        "X-Tenant-Id": "acme",
+        "Idempotency-Key": "adj-STMT-2026-11-05-002"
+      },
+      "body": {
+        "type": "REFUND",
+        "amount": 100.0,
+        "reason": "Duplicate of bank line STMT-2026-11-03-001",
+        "reference": "STMT-2026-11-05-002"
+      }
+    },
+    {
+      "id": "adjustments",
+      "title": "A settlement's adjustments",
+      "operation": "GET /api/v1/settlements/{id}/adjustments",
+      "summary": "The write-offs and refunds posted on one settlement.",
+      "path": {
+        "id": "5b8f0c3e-2a1d-4c7e-9f6a-0d4e8b2c1a93"
+      },
+      "headers": {
+        "X-Tenant-Id": "acme"
+      }
+    },
+    {
+      "id": "events",
+      "title": "Read the event feed",
+      "operation": "GET /api/v1/events",
+      "summary": "How reconciliation and audit consume settlement events: after their own position, a page at a time.",
+      "query": {
+        "afterSequence": 0,
+        "limit": 100
+      },
+      "headers": {
+        "X-Tenant-Id": "acme"
+      }
+    }
+  ]
+}

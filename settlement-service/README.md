@@ -20,6 +20,12 @@ Requirements and the step-by-step guide live in the private hub (`settlement/`).
 | `pre-g2c-baseline` | Earlier baseline (Spring Boot skeletons). Frozen. |
 | `aidlc/settlement-service`, `aidlc/audit-ai-service` | The untouched AI-DLC scaffolds, as generated. |
 
+## The API contract
+
+- `api/openapi.json` is the settlement API's OpenAPI document, written by hand. It leaves out the maintenance job, which is mapped only when `settlement.jobs.maintenance-endpoint=true`.
+- `api/examples.json` holds synthetic example requests.
+- `ApiContractTests` fails when the document drifts from the code: the handler mappings, the handlers' parameters, the DTO records and their constraints. It also fails when an example would not bind and validate.
+
 ## Framework family
 
 [E2A](https://github.com/subhamviky/e2a-framework) ·

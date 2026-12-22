@@ -2,6 +2,18 @@
 
 Newest first. Format: [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 22 December 2026
+### Added
+- **The published API contract (`settlement-service/api/`):**
+  - `openapi.json` is the settlement API's OpenAPI document: submit, read, balance, adjustments, and the event feed. It is written by hand, because the service adds no OpenAPI library.
+  - `examples.json` holds eight synthetic requests.
+  - `ApiContractTests` holds the document to the code:
+    - the operations are the handler mappings Spring registers;
+    - each operation's headers and path and query parameters are the handler's;
+    - each body schema is the DTO record's components and Bean Validation constraints (required, minLength, pattern, maxLength, minimum, digits, enum values);
+    - each example's parameters are the handler's, and its body binds to the DTO and passes the validator. No handler runs.
+  - The showcase's API request builder reads both files at a pinned commit.
+
 ## 19 December 2026
 ### Changed
 - Pin the audit assistant's E2A and adapters to v1.18.0 and optional managed providers to v0.2.7. The findings index re-exports `e2a.PagedIndex`. `build_audit_llm` keeps its simulated rule and delegates profile selection to `e2a.build_profile_llm`. The Java ledger stays on E2A Java v1.11.0.

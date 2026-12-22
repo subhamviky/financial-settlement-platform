@@ -1,0 +1,312 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "settlement-service",
+    "version": "main",
+    "description": "The settlement ledger's HTTP API (Spring Boot). Written by hand, because the service adds no OpenAPI library; src/test/java/.../ApiContractTests checks it against the handler mappings Spring registers, the request DTOs and their validation constraints. Not included: /internal/jobs/maintenance, mapped only when settlement.jobs.maintenance-endpoint=true (the scheduler's job), and the actuator endpoints."
+  },
+  "paths": {
+    "/api/v1/settlements": {
+      "post": {
+        "operationId": "submit",
+        "summary": "Submit a settlement",
+        "description": "The policy agent (deterministic, fails closed) decides before any money moves; then the saga posts the ledger entries. 201 with the settlement, or 422 when policy rejects it.",
+        "parameters": [
+          {
+            "name": "X-Tenant-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The tenant. Every read and write is scoped to it."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A retry with the same key returns the first result (Idempotent-Replayed: true) and moves no money twice."
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Carried into logs and events; generated when absent."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitSettlementCommand"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settlements/{id}": {
+      "get": {
+        "operationId": "get",
+        "summary": "Read a settlement",
+        "parameters": [
+          {
+            "name": "X-Tenant-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The tenant. Every read and write is scoped to it."
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The settlement id."
+          }
+        ]
+      }
+    },
+    "/api/v1/accounts/{id}/balance": {
+      "get": {
+        "operationId": "balance",
+        "summary": "An account's balance",
+        "description": "Derived from the append-only ledger entries.",
+        "parameters": [
+          {
+            "name": "X-Tenant-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The tenant. Every read and write is scoped to it."
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The account id."
+          }
+        ]
+      }
+    },
+    "/api/v1/settlements/{id}/adjustments": {
+      "post": {
+        "operationId": "adjust",
+        "summary": "Write off or refund a completed settlement",
+        "description": "Only a COMPLETED settlement of this tenant. Write-offs add up to at most the write-off limit, refunds to at most the settled amount; two concurrent adjustments cannot both pass (one gets 409). Used by the reconciliation engine.",
+        "parameters": [
+          {
+            "name": "X-Tenant-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The tenant. Every read and write is scoped to it."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A retry with the same key returns the first result (Idempotent-Replayed: true) and moves no money twice."
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Carried into logs and events; generated when absent."
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The settlement id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostAdjustmentCommand"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "adjustments",
+        "summary": "A settlement's adjustments",
+        "parameters": [
+          {
+            "name": "X-Tenant-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The tenant. Every read and write is scoped to it."
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The settlement id."
+          }
+        ]
+      }
+    },
+    "/api/v1/events": {
+      "get": {
+        "operationId": "feed",
+        "summary": "The event feed",
+        "description": "Settlement and adjustment events after a sequence number, in order. Consumers keep their own position and de-duplicate on event_id.",
+        "parameters": [
+          {
+            "name": "X-Tenant-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The tenant. Every read and write is scoped to it."
+          },
+          {
+            "name": "afterSequence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "default": 0
+            },
+            "description": "Return events after this sequence number."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 500
+            },
+            "description": "At most this many events (clamped to 1..500)."
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SubmitSettlementCommand": {
+        "type": "object",
+        "required": [
+          "payerAccount",
+          "payeeAccount",
+          "amount",
+          "currency"
+        ],
+        "properties": {
+          "payerAccount": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The account that pays."
+          },
+          "payeeAccount": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The account that is paid."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0.01,
+            "x-digits": {
+              "integer": 17,
+              "fraction": 2
+            },
+            "description": "At least 0.01, at most 17 integer and 2 decimal digits."
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217 code, e.g. EUR."
+          }
+        }
+      },
+      "PostAdjustmentCommand": {
+        "type": "object",
+        "required": [
+          "type",
+          "amount",
+          "reason",
+          "reference"
+        ],
+        "x-from-path": [
+          "settlementId"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "WRITE_OFF",
+              "REFUND"
+            ],
+            "description": "WRITE_OFF: the payee received less than settled; the difference moves to the write-off expense account. REFUND: a duplicate payment returns from the payee to the payer."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0.01,
+            "x-digits": {
+              "integer": 17,
+              "fraction": 2
+            },
+            "description": "At least 0.01, at most 17 integer and 2 decimal digits."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The bank or case reference that justifies it."
+          }
+        }
+      }
+    }
+  }
+}
