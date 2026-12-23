@@ -8,7 +8,11 @@
 > exactly once, the ledger is always balanced, and every outcome is announced as an event.
 > An AI audit service explains risky settlements, but never decides or moves money.
 
-<!-- design-docs-link -->**Design documents:** [this repository's design documents, Markdown and PDF](#design-documents) · [every design document across the portfolio](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md)<!-- /design-docs-link -->
+<!-- design-docs-link -->
+
+**Design documents:** [this repository's design documents, Markdown and PDF](#design-documents) · [every design document across the portfolio](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md)
+
+<!-- /design-docs-link -->
 
 ## From spike to frameworks to project
 
