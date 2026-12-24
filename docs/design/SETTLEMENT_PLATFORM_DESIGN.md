@@ -19,7 +19,7 @@
 
 ## Current implementation and release context
 
-The [settlement service](../../settlement-service/pom.xml) runs Java 21 with the E2A Java v1.11.0 dependencies. The [audit assistant](../../audit-ai-service/pyproject.toml) uses E2A and adapter source v1.18.0 with optional managed providers v0.2.7. The settlement ledger remains authoritative. The audit assistant explains and flags using the existing governed boundary. Settlement-service confirmation is required for a flag, and ledger policy and balanced posting remain deterministic. The conversational finance assistant pins the same Python core and adapters, orchestration v0.4.1 and managed providers v0.2.7. It does not post to the ledger.
+The [settlement service](../../settlement-service/pom.xml) runs Java 21 with the E2A Java v1.11.0 dependencies. The [audit assistant](../../audit-ai-service/pyproject.toml) uses E2A and adapter source v1.20.2 with optional managed providers v0.3.3. The settlement ledger remains authoritative. The audit assistant explains and flags using the existing governed boundary. Settlement-service confirmation is required for a flag, and ledger policy and balanced posting remain deterministic. The conversational finance assistant pins the same Python core and adapters, orchestration v0.4.4 and managed providers v0.3.3. It does not post to the ledger.
 
 ## 1. Introduction
 
