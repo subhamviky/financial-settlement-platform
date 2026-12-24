@@ -8,6 +8,12 @@
 > exactly once, the ledger is always balanced, and every outcome is announced as an event.
 > An AI audit service explains risky settlements, but never decides or moves money.
 
+<!-- e2a-docs-link -->
+
+**Framework documentation:** this project is built on E2A. [E2A documentation website](https://subhamviky.github.io/e2a-docs/) · [E2A CQRS](https://subhamviky.github.io/e2a-docs/cqrs/) · [E2A Core](https://subhamviky.github.io/e2a-docs/core/)
+
+<!-- /e2a-docs-link -->
+
 <!-- design-docs-link -->
 
 **Design documents:** [this repository's design documents, Markdown and PDF](#design-documents) · [every design document across the portfolio](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md)

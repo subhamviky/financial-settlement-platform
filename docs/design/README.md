@@ -1,5 +1,9 @@
 # Design documents
 
+<!-- e2a-docs-link -->
+**Documentation:** [E2A documentation website](https://subhamviky.github.io/e2a-docs/) · [E2A CQRS](https://subhamviky.github.io/e2a-docs/cqrs/) · [CQRS and adaptive agents manual (PDF)](https://github.com/subhamviky/e2a-docs/blob/main/pdf/E2A_CQRS_and_Adaptive_Agents_Manual.pdf)
+<!-- /e2a-docs-link -->
+
 | Document | PDF | Covers |
 |---|---|---|
 | [Financial Settlement Platform — Design](SETTLEMENT_PLATFORM_DESIGN.md) | [PDF](Settlement_Platform_Design_Document.pdf) | `settlement-service` (Java) and `audit-ai-service` (Python): HLD (context, framework fit, Azure deployment, integration and contracts, identity, model access) and LLD (data, class models and contracts, sequences, states, failure model, configuration, verification, gaps) |
