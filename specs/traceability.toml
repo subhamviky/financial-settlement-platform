@@ -12,7 +12,7 @@ implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/se
 
 [[requirement]]
 id = "UC-2"
-acceptance = ["AC-2", "AC-3"]
+acceptance = ["AC-2", "AC-3", "AC-23"]
 invariants = ["I-1"]
 implemented_by = ["settlement-service/src/main/java/com/subhamviky/settlement/api/SettlementController.java#class SettlementController"]
 

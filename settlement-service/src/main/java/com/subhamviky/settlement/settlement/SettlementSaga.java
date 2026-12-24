@@ -1,6 +1,7 @@
 package com.subhamviky.settlement.settlement;
 
 import com.subhamviky.e2a.cqrs.CommandContext;
+import com.subhamviky.e2a.cqrs.CommandOutcomeUnknown;
 import com.subhamviky.settlement.generated.NfrSupport;
 import com.subhamviky.settlement.ledger.LedgerRejection;
 import com.subhamviky.settlement.ledger.LedgerService;
@@ -20,8 +21,9 @@ import org.springframework.transaction.support.TransactionTemplate;
  *   T2  LEDGER_POSTED -> COMPLETED                               | or
  *   T3  LEDGER_POSTED -> COMPENSATING -> COMPENSATED  (reversal entries)
  *
- * A crash between T1 and T2/T3 leaves the settlement in LEDGER_POSTED; StuckSettlementRecovery
- * finishes it later through the same clear() and finish().
+ * A crash or a failure between T1 and T2/T3 leaves the settlement in LEDGER_POSTED;
+ * StuckSettlementRecovery finishes it later through the same clear() and finish(). Until then a
+ * retry with the same key gets 409: the money has moved, so the request never runs again.
  */
 @Component
 public class SettlementSaga {
@@ -72,7 +74,13 @@ public class SettlementSaga {
             return posted;
         }
 
-        return finish(posted.getId(), clear(posted), ctx);
+        try {
+            return finish(posted.getId(), clear(posted), ctx);
+        } catch (RuntimeException afterThePosting) {
+            // T1 has moved the money: the key must not become free, or a retry would move it again.
+            // StuckSettlementRecovery finishes the settlement and records the outcome for the retry.
+            throw new CommandOutcomeUnknown(afterThePosting);
+        }
     }
 
     /** The clearing decision for a posted settlement: retried, behind the circuit breaker. */

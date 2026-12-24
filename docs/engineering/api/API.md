@@ -6,10 +6,10 @@ Sources: `settlement-service/.../api/*Controller.java` and `audit-ai-service/src
 
 | Route | Headers | Responses |
 |---|---|---|
-| `POST /api/v1/settlements` | `X-Tenant-Id`, `Idempotency-Key`, optional `X-Correlation-Id` | 201 COMPLETED or COMPENSATED · 422 REJECTED (insufficient funds, wrong account, policy) · 409 conflict or in progress · 400 invalid |
+| `POST /api/v1/settlements` | `X-Tenant-Id`, `Idempotency-Key`, optional `X-Correlation-Id` | 201 COMPLETED or COMPENSATED · 422 REJECTED (insufficient funds, wrong account, policy) · 409 conflict, in progress or outcome not known · 400 invalid |
 | `GET /api/v1/settlements/{id}` | `X-Tenant-Id` | 200 · 404 |
 | `GET /api/v1/accounts/{id}/balance` | `X-Tenant-Id` | 200 · 404 |
-| `POST /api/v1/settlements/{id}/adjustments` | `X-Tenant-Id`, `Idempotency-Key` | 201 (write-off or refund) · 404 · 422 beyond the limit · 409 concurrent adjustment or key in progress |
+| `POST /api/v1/settlements/{id}/adjustments` | `X-Tenant-Id`, `Idempotency-Key` | 201 (write-off or refund) · 404 · 422 beyond the limit · 409 concurrent adjustment, key in progress or outcome not known |
 | `GET /api/v1/settlements/{id}/adjustments` | `X-Tenant-Id` | 200 (used for the read-back) |
 | `GET /api/v1/events?afterSequence=&limit=` | `X-Tenant-Id` | 200 the event feed (versioned JSON-Schema contract in `contracts/events`) |
 | `POST /internal/jobs/maintenance` | scheduler identity | relay of the outbox and recovery of stale claims |

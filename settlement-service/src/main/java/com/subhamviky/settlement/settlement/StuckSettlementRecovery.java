@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component;
  *
  * Safe with several replicas and with a request still running: finish() re-reads the settlement,
  * does nothing when it is no longer LEDGER_POSTED, and the @Version check lets only one writer
- * commit. Once finished, the client's idempotency record (still IN_PROGRESS after the crash) is
+ * commit. Once finished, the client's idempotency record (IN_PROGRESS after a crash, UNKNOWN after a failure) is
  * completed with the outcome, so a retry with the same Idempotency-Key replays it instead of
  * getting 409 "still in progress" for ever. The stale-after period is far longer than a request's clearing retries, so a running
  * request normally finishes first.

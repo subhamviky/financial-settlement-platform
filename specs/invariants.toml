@@ -11,6 +11,7 @@ verified_by = [
   "settlement-service/src/test/java/com/subhamviky/settlement/SettlementFlowTests.java#ac2_retryWithTheSameKeyReplaysAndDoesNotPostTwice",
   "settlement-service/src/test/java/com/subhamviky/settlement/SettlementFlowTests.java#ac3_sameKeyWithDifferentContentIsAConflict",
   "settlement-service/src/test/java/com/subhamviky/settlement/CrashedRequestReplayTests.java#aRetryAfterACrashReplaysTheOutcomeThatRecoveryRecorded",
+  "settlement-service/src/test/java/com/subhamviky/settlement/FailureAfterPostingTests.java#ac23_aFailureAfterThePostingNeverMovesTheMoneyTwice",
 ]
 
 [[invariant]]
