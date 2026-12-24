@@ -3,8 +3,12 @@
 Newest first. Format: [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
 ## 24 December 2026
+### Fixed
+- **A failure after the posting no longer moves money twice (AC-23, invariant I-1).** When the step after the posting failed, for example on a lost database connection, the request key became free, and a retry with the same key debited the payer again. The key is now held: a retry gets `409`, `StuckSettlementRecovery` finishes the settlement, and the retry then replays the outcome.
+
 ### Changed
-- Pin the audit assistant's E2A to v1.20.2, its adapters to 1.13.1 (same tag) and optional managed providers to v0.3.3. No service code changed. The Java ledger stays on E2A Java v1.11.0.
+- The Java ledger moves from E2A Java 1.11.0 to 1.21.0. Of several retries of a failed request, exactly one runs. An answer that cannot be stored no longer frees the key. A key left by a crash says after 5 minutes that its outcome is not known, instead of "still in progress" for ever. No database migration is needed.
+- Pin the audit assistant's E2A to v1.20.2, its adapters to 1.13.1 (same tag) and optional managed providers to v0.3.3. No service code changed.
 - The Firestore stores now recognise their own write when the database's answer was lost, so a saved write is not reported as a conflict. Each write stores one extra field; existing data needs no change.
 - From the same releases, for the consumer: a dead letter without a key or a tenant is not replayed any more. It stays in the dead-letter queue and is reported in `unresolved` on every run.
 

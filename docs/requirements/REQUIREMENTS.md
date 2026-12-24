@@ -94,7 +94,7 @@ Any other transition is refused by the aggregate (`IllegalStateException`).
 
 | Method and path | Headers | Responses |
 |---|---|---|
-| `POST /api/v1/settlements` — body `{"payerAccount","payeeAccount","amount","currency"}` | `X-Tenant-Id`, `Idempotency-Key` (required), `X-Correlation-Id` (optional) | `201` COMPLETED or COMPENSATED · `422` REJECTED (policy or funds) · `400` invalid input or missing header · `409` same key with different content, or still in progress · `Idempotent-Replayed: true` on a replay |
+| `POST /api/v1/settlements` — body `{"payerAccount","payeeAccount","amount","currency"}` | `X-Tenant-Id`, `Idempotency-Key` (required), `X-Correlation-Id` (optional) | `201` COMPLETED or COMPENSATED · `422` REJECTED (policy or funds) · `400` invalid input or missing header · `409` same key with different content, still in progress, or its outcome not known yet · `Idempotent-Replayed: true` on a replay |
 | `GET /api/v1/settlements/{id}` | `X-Tenant-Id` | `200` settlement view · `404` |
 | `GET /api/v1/accounts/{id}/balance` | `X-Tenant-Id` | `200` `{accountId, balance, currency}` · `404` |
 | `GET /api/v1/events?afterSequence=&limit=` | `X-Tenant-Id` | `200` `{events: [{sequence, event}], next_after_sequence}`, ascending, tenant-scoped |
@@ -188,7 +188,7 @@ Every criterion is an automated test that CI runs.
 
 ---
 
-### 8.1 Added after v1 (write-offs and refunds)
+### 8.1 Added after v1 (write-offs, refunds, failures after the posting)
 
 | ID | Criterion | Test |
 |---|---|---|
@@ -197,6 +197,7 @@ Every criterion is an automated test that CI runs.
 | AC-20 | Write-offs of one settlement stay within the limit | `ac20_writeOffsOfOneSettlementStayWithinTheLimit` |
 | AC-21 | A refund returns money to the payer, up to the settled amount | `ac21_aRefundReturnsMoneyToThePayerUpToTheSettledAmount` |
 | AC-22 | Only completed settlements of the tenant can be adjusted | `ac22_onlyCompletedSettlementsOfTheTenantCanBeAdjusted` |
+| AC-23 | When a step fails after the posting, a retry with the same key gets `409` and moves no money; after recovery it replays the outcome | `ac23_aFailureAfterThePostingNeverMovesTheMoneyTwice` |
 
 ---
 
