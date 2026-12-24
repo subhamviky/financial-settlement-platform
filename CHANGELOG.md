@@ -2,6 +2,12 @@
 
 Newest first. Format: [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 24 December 2026
+### Changed
+- Pin the audit assistant's E2A to v1.20.2, its adapters to 1.13.1 (same tag) and optional managed providers to v0.3.3. No service code changed. The Java ledger stays on E2A Java v1.11.0.
+- The Firestore stores now recognise their own write when the database's answer was lost, so a saved write is not reported as a conflict. Each write stores one extra field; existing data needs no change.
+- From the same releases, for the consumer: a dead letter without a key or a tenant is not replayed any more. It stays in the dead-letter queue and is reported in `unresolved` on every run.
+
 ## 22 December 2026
 ### Added
 - **The published API contract (`settlement-service/api/`):**
