@@ -1,5 +1,9 @@
 # Financial Settlement Platform — Design
 
+<!-- e2a-docs-link -->
+**Documentation:** [E2A documentation website](https://subhamviky.github.io/e2a-docs/) · [E2A CQRS](https://subhamviky.github.io/e2a-docs/cqrs/) · [CQRS and adaptive agents manual (PDF)](https://github.com/subhamviky/e2a-docs/blob/main/pdf/E2A_CQRS_and_Adaptive_Agents_Manual.pdf)
+<!-- /e2a-docs-link -->
+
 ### High-Level and Low-Level Design
 
 *This document describes the two services of `financial-settlement-platform`. `settlement-service` (Java) is the deterministic system of record of the Order-to-Cash landscape: it moves money between ledger accounts exactly once, keeps the ledger balanced, and announces every outcome as an event. `audit-ai-service` (Python) audits those outcomes with deterministic risk rules, confirms each one with the system of record, and has an E2A agent explain what the rules flagged. The document covers the design from the requirements down to class contracts, as the code on `main` implements it. It follows the structure of the E2A, A2C and e2a-managed-providers design documents, and refers to them rather than repeating them.*
