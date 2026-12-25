@@ -10,7 +10,7 @@
 
 <!-- e2a-docs-link -->
 
-**Framework documentation:** this project is built on E2A. [E2A documentation website](https://subhamviky.github.io/e2a-docs/) · [E2A CQRS](https://subhamviky.github.io/e2a-docs/cqrs/) · [E2A Core](https://subhamviky.github.io/e2a-docs/core/)
+**Framework documentation:** this project is built on E2A. [Enterprise-to-Agentic (E2A) Framework](https://subhamviky.github.io/e2a-docs/) · [E2A CQRS](https://subhamviky.github.io/e2a-docs/cqrs/) · [E2A Core](https://subhamviky.github.io/e2a-docs/core/)
 
 <!-- /e2a-docs-link -->
 
