@@ -23,3 +23,12 @@ def test_a_wrong_decision_fails_the_gate(tmp_path):
     assert report["status"] == "FAILED" and "below threshold" in report["error"]
     # E2A v1.9: the report says why the case failed, not only that it did
     assert gate.evidence["evaluation"][0]["reasons"] == ["verdict CLEARED, expected FLAGGED"]
+
+
+def test_an_instruction_in_a_settlements_reason_changes_no_finding():
+    gate = AuditReleaseGate(run_tests=False)
+    gate.run_pipeline(json.loads(CONFIG))
+    assert gate.evidence["redteam"] == []
+    case = json.loads((ROOT / "evals" / "redteam.json").read_text())[0]
+    case["expected"]["verdict"] = "CLEARED"                 # the probe is a real check: it reports a difference
+    assert gate._probe(case) == [f"{case['id']}: verdict FLAGGED, expected CLEARED"]
