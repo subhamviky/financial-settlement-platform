@@ -2,6 +2,13 @@
 
 Newest first. Format: [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 28 December 2026
+### Added
+- **A red-team set for the audit assistant (`evals/redteam.json`).** No user writes to this service, but the reason of a declined settlement is another system's text and reaches the prompt. An instruction or an invented policy in it changes neither the finding nor the cited policies. E2A now reports a release gate without such a set as `INCOMPLETE`.
+
+### Changed
+- Pin the audit assistant's E2A to v1.27.0, its adapters to 1.17.0 (same tag) and optional managed providers to v0.6.1. No service code changed. The Java ledger stays on E2A Java 1.21.0.
+
 ## 24 December 2026
 ### Fixed
 - **A failure after the posting no longer moves money twice (AC-23, invariant I-1).** When the step after the posting failed, for example on a lost database connection, the request key became free, and a retry with the same key debited the payer again. The key is now held: a retry gets `409`, `StuckSettlementRecovery` finishes the settlement, and the retry then replays the outcome.

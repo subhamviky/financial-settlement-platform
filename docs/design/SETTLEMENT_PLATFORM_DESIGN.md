@@ -19,7 +19,7 @@
 
 ## Current implementation and release context
 
-The [settlement service](../../settlement-service/pom.xml) runs Java 21 with the E2A Java v1.21.0 dependencies. The [audit assistant](../../audit-ai-service/pyproject.toml) uses E2A and adapter source v1.22.0 with optional managed providers v0.4.1. The settlement ledger remains authoritative. The audit assistant explains and flags using the existing governed boundary. Settlement-service confirmation is required for a flag, and ledger policy and balanced posting remain deterministic. The conversational finance assistant pins the same Python core and adapters, orchestration v0.5.2 and managed providers v0.4.1. It does not post to the ledger.
+The [settlement service](../../settlement-service/pom.xml) runs Java 21 with the E2A Java v1.21.0 dependencies. The [audit assistant](../../audit-ai-service/pyproject.toml) uses E2A and adapter source v1.27.0 with optional managed providers v0.6.1. The settlement ledger remains authoritative. The audit assistant explains and flags using the existing governed boundary. Settlement-service confirmation is required for a flag, and ledger policy and balanced posting remain deterministic. The conversational finance assistant pins the same Python core and adapters, orchestration v0.6.0 and managed providers v0.6.1. It does not post to the ledger.
 
 ## 1. Introduction
 
@@ -322,7 +322,7 @@ What the cloud run confirmed: an order paid through the ledger; the settlement e
 | `agents/settlement_audit_agent.py` | `SettlementAuditAgent` |
 | `models/events.py`, `contracts/settlement_event.py` | Event, finding and rule-hit models; the contract |
 | `release/gate.py` | `AuditReleaseGate` |
-| `policies/*.md`, `evals/golden.json` | Policy clauses (POL-AML-01, POL-AML-02, POL-OPS-03); the release evaluation set |
+| `policies/*.md`, `evals/golden.json`, `evals/redteam.json` | Policy clauses (POL-AML-01, POL-AML-02, POL-OPS-03); the release evaluation set; instructions hidden in a settlement's reason |
 
 ![Figure 6 — audit-ai-service class model](images/05_class_audit.png)
 
@@ -357,7 +357,7 @@ What the cloud run confirmed: an order paid through the ledger; the settlement e
 | `SettlementAuditAgent` (`BaseAgent`) | `_apply_policy`: requires a tenant and at least one rule hit. `_build_messages`: the settlement, the hits, the retrieved policy paragraphs. `_evaluate_output`: groundedness = the share of cited policy ids that were retrieved. Below 0.5, or on an error, `_fallback`: a rule-only explanation marked `degraded`. |
 | `PolicyRAGPipeline` (`BaseRAGPipeline`) | Keyword index over policy paragraphs, keeping each paragraph's policy id and source file. A paragraph scores its word overlap with the query, plus 10 when its policy id is named. Rerank keeps the top 3. |
 | `PagedIndex` | Append with compare-and-set on the last page; opens a new page when full; reads back each id once |
-| `AuditReleaseGate` (`ProjectReleaseGate`) | Scores `evals/golden.json`: each case needs the right verdict, band and cited policies, and a flag must be grounded (1.0) and not degraded. Threshold 1.0. Since E2A v1.9 each case is an `EvalOutcome` whose reason names what did not match (verdict, band, policies not cited, groundedness), so the gate report says why a case failed. |
+| `AuditReleaseGate` (`ProjectReleaseGate`) | Scores `evals/golden.json`: each case needs the right verdict, band and cited policies, and a flag must be grounded (1.0) and not degraded. Threshold 1.0. Since E2A v1.9 each case is an `EvalOutcome` whose reason names what did not match (verdict, band, policies not cited, groundedness), so the gate report says why a case failed. `evals/redteam.json`: an instruction in the reason of a declined settlement changes neither the verdict nor the cited policies. |
 
 ### 8.3 HTTP APIs
 
@@ -453,7 +453,7 @@ What the cloud run confirmed: an order paid through the ledger; the settlement e
 |---|---|
 | settlement-service tests (11 classes, 31 test methods; H2; the Service Bus publisher on the emulator in CI) | AC-1 to AC-8: completion, replay, conflict, policy and funds rejection, compensation, the feed, validation. Adjustments (write-off, refund, limits, concurrency, replay). Publisher selection. The policy agent's contract. Service callers: granted tenant and action served, no claims `401`, tenant or action not granted `403`, health open. |
 | audit-ai tests (13 modules, 41 test functions; again with Cosmos DB and Service Bus emulators, several replicas on one container) | AC-9 to AC-16: verdicts, confirmation, de-duplication across paths, degraded fallback, risk rules, contracts. Shared state, the queue consumer and dead letters, identity at ingress, the paged index. |
-| CI `audit-ai-service` | The tests twice (memory; emulators), E2A conformance (strict), the release gate on `evals/golden.json` |
+| CI `audit-ai-service` | The tests twice (memory; emulators), E2A conformance (strict), the release gate on `evals/golden.json` and `evals/redteam.json` |
 | CI `contracts` | The events settlement-service's tests produced satisfy the schema |
 | CI `terraform` | Both stacks: `fmt`, `validate`, `terraform test` with mock providers |
 | Google Cloud scenario (25 November 2026) | the `landscape-gcp` run against the deployed services: an order, its event through Pub/Sub, an audit flag, a write-off posted once to a balanced ledger, replays with no second posting and no second finding; every step passed in about 125 s (the report is in the assistant repository, `docs/EVALUATION_REPORT.md`) |
