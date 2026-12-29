@@ -2,6 +2,16 @@
 
 Newest first. Format: [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
+## 29 December 2026
+### Changed
+- **The Java ledger moves from E2A Java 1.21.0 to 1.28.0.** No service code and no database migration changed. For callers:
+  - an empty `Idempotency-Key` is refused with `400`. Before, all such requests shared one key;
+  - a key over 100 characters is refused with `400` that names the limit. Before, it was answered `409` "still in progress" each time.
+- The firewall of E2A Java 1.28.0 reads every text field. This service has no model step and binds no firewall, so it needs no `trustedFields`.
+- Pin the audit assistant's E2A to v1.28.0 (its adapters stay at 1.17.0, from the same tag), optional managed providers to v0.7.0 and `capability-oriented-dsa` from v0.2.0 to v0.3.2. No service code changed.
+- From managed providers v0.7.0, when the Gemini profile is used: e-mail addresses, card numbers and phone numbers are masked in log entries too. A numeric identifier of 13 to 19 digits can be masked with them.
+- The `aidlc-verify` and `aidlc-scaffold` workflows move to A2C v1.21.0. A label is now an allowance only when a maintainer who did not open the pull request set it after the last push.
+
 ## 28 December 2026
 ### Added
 - **A red-team set for the audit assistant (`evals/redteam.json`).** No user writes to this service, but the reason of a declined settlement is another system's text and reaches the prompt. An instruction or an invented policy in it changes neither the finding nor the cited policies. E2A now reports a release gate without such a set as `INCOMPLETE`.

@@ -22,3 +22,10 @@ C, as in the payment reconciliation engine. `.github/workflows/aidlc-verify.yml`
 - Standing context is guidance; the gate is what enforces.
 - Generated files that duplicate or test what the project already covers or deleted were left out at upgrade time; the manifest still lists them, so a later upgrade treats them as deleted by the project.
 - The workflow is pinned to the A2C release tag (v1.10.0); a later A2C release is adopted by moving the pin in a pull request.
+
+## Update, 29 December 2026: A2C v1.21.0
+
+- The workflow moves from v1.10.0 to v1.21.0. It now needs `pull-requests: read`, because the gate asks GitHub who set a label, and when.
+- A label counts only when a maintainer who did not open the pull request set it after the last push. The repository variable `AIDLC_SOLE_MAINTAINER` is the exception for one person; it is not meant for normal use.
+- Code of the pull request (Maven, an install command) runs in a job of its own, `project-code`, with a token that only reads. The checks to require are `settlement-service / verify` and `audit-ai-service / verify`. For the Java service that job installs e2a-java itself, at the version that `pom.xml` names for `e2a-core`.
+- The records in `.a2c/` did not have to change.

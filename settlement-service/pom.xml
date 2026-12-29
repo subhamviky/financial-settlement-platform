@@ -20,13 +20,20 @@
 
     <properties>
         <java.version>21</java.version>
-        <e2a.version>1.21.0</e2a.version>
+        <e2a.version>1.28.0</e2a.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <!-- The same number as e2a.version, written out: the aidlc-verify gate reads it here and installs
+                 e2a-java at that version before it compiles a pull request -->
+            <dependency>
+                <groupId>com.subhamviky.e2a</groupId>
+                <artifactId>e2a-core</artifactId>
+                <version>1.28.0</version>
+            </dependency>
             <!-- Azure SDK versions that are tested together (Service Bus sender, identity) -->
             <dependency>
                 <groupId>com.azure</groupId>
