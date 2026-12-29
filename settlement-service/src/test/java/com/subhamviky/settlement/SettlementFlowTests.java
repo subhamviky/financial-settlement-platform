@@ -172,4 +172,16 @@ class SettlementFlowTests {
         MvcResult unknown = mvc.perform(get("/api/v1/settlements/" + UUID.randomUUID()).header("X-Tenant-Id", TENANT)).andReturn();
         assertThat(unknown.getResponse().getStatus()).isEqualTo(404);
     }
+
+    /** E2A Java 1.23.0: requests with an empty key shared one claim, and a longer key than the column was "in progress" for ever. */
+    @Test
+    void ac8_anEmptyOrTooLongIdempotencyKeyIsRefusedAndMovesNothing() throws Exception {
+        BigDecimal before = balance("ACC-1000");
+        for (String key : List.of("", "   ", "k".repeat(101))) {
+            assertThat(submit(key, "ACC-1000", "ACC-2000", "10.00").getResponse().getStatus()).isEqualTo(400);
+        }
+        assertThat(balance("ACC-1000")).isEqualByComparingTo(before);
+        assertThat(submit(UUID.randomUUID() + "k".repeat(64), "ACC-1000", "ACC-2000", "10.00").getResponse().getStatus())
+                .isEqualTo(201);                               // exactly 100 characters still work
+    }
 }

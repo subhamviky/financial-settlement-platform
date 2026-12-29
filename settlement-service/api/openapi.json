@@ -28,7 +28,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "A retry with the same key returns the first result (Idempotent-Replayed: true) and moves no money twice."
+            "description": "A retry with the same key returns the first result (Idempotent-Replayed: true) and moves no money twice. 1 to 100 characters."
           },
           {
             "name": "X-Correlation-Id",
@@ -127,7 +127,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "A retry with the same key returns the first result (Idempotent-Replayed: true) and moves no money twice."
+            "description": "A retry with the same key returns the first result (Idempotent-Replayed: true) and moves no money twice. 1 to 100 characters."
           },
           {
             "name": "X-Correlation-Id",

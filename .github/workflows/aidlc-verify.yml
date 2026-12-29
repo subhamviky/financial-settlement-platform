@@ -10,28 +10,23 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read          # the gate asks GitHub who set a label, and when
 
 jobs:
   settlement-service:
-    # a2c-framework v1.10.0, the release that adds aidlc-verify
-    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@v1.10.0
+    # a2c-framework v1.21.0
+    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@v1.21.0
     with:
       project: settlement-service
-      a2c_ref: v1.10.0
+      a2c_ref: v1.21.0
       allow_infra: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:allow-infra') }}
       allow_regeneration: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:regeneration') }}
-      # A changed .java file is compiled with Maven: Java 21 and the pinned E2A Java libraries, as settlement-ci does.
-      install_command: >-
-        echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV" &&
-        export JAVA_HOME="$JAVA_HOME_21_X64" &&
-        E2A="v$(sed -n 's:.*<e2a.version>\(.*\)</e2a.version>.*:\1:p' settlement-service/pom.xml)" &&
-        git clone -q --depth 1 --branch "$E2A" https://github.com/subhamviky/e2a-framework.git "$RUNNER_TEMP/e2a" &&
-        mvn -B -q -f "$RUNNER_TEMP/e2a/java/pom.xml" install -DskipTests
+      # The gate compiles a changed .java file itself, with the e2a-java version pom.xml names for e2a-core
 
   audit-ai-service:
-    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@v1.10.0
+    uses: subhamviky/a2c-framework/.github/workflows/aidlc-verify.yml@v1.21.0
     with:
       project: audit-ai-service
-      a2c_ref: v1.10.0
+      a2c_ref: v1.21.0
       allow_infra: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:allow-infra') }}
       allow_regeneration: ${{ contains(github.event.pull_request.labels.*.name, 'aidlc:regeneration') }}
