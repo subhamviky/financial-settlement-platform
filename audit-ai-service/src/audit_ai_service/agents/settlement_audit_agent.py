@@ -7,9 +7,11 @@ overridden: apply policy -> build messages -> infer through config['llm_service'
 -> evaluate (groundedness) -> fallback below the confidence threshold.
 """
 import logging
+from typing import Any, Dict, List
 
-from e2a import BaseAgent
+from e2a import BaseAgent, RequestContext
 
+from ..models.state import AuditState
 from ..services.llm import AGENT_MARKER
 from ..services.policy_rag import PolicyRAGPipeline
 
@@ -24,7 +26,7 @@ class SettlementAuditAgent(BaseAgent):
     def __init__(self, rag: PolicyRAGPipeline) -> None:
         self.rag = rag
 
-    def _build_messages(self, state, ctx) -> list:
+    def _build_messages(self, state: AuditState, ctx: RequestContext) -> List[Dict[str, str]]:
         s = state['settlement']
         lines = [f"Settlement: {s['settlement_id']} ({s['amount']} {s['currency']}, "
                  f"{s['payer_account']} -> {s['payee_account']}, {s['status']})", "Rule hits:"]
@@ -35,23 +37,23 @@ class SettlementAuditAgent(BaseAgent):
                                               'flagged, citing only the policies given.'},
                 {'role': 'user', 'content': '\n'.join(lines)}]
 
-    def _apply_policy(self, state, ctx) -> None:
+    def _apply_policy(self, state: AuditState, ctx: RequestContext) -> None:
         if not ctx.tenant_id:
             raise PermissionError('a tenant is required')
         if not state.get('rule_hits'):
             raise ValueError('the agent only explains flagged settlements')
 
-    def _evaluate_output(self, response, state, ctx) -> float:
+    def _evaluate_output(self, response: Any, state: AuditState, ctx: RequestContext) -> float:
         text = (response or {}).get('text', '') if isinstance(response, dict) else str(response or '')
         score = self.rag.groundedness(text, [p['policy_id'] for p in state['policies']])
         state['groundedness'] = score
         return score
 
-    def _fallback(self, state, ctx):
+    def _fallback(self, state: AuditState, ctx: RequestContext) -> Dict[str, Any]:
         details = '; '.join(f"{h['rule']}: {h['detail']} ({h['policy_id']})" for h in state['rule_hits'])
         return {'text': f"Flagged by rules: {details}.", 'degraded': True}
 
-    def _handle_error(self, error, state, ctx):
+    def _handle_error(self, error: Exception, state: AuditState, ctx: RequestContext) -> AuditState:
         logging.error(f'[{self.agent_name}] {error}')
         state.setdefault('errors', []).append(str(error))
         state['response'] = self._fallback(state, ctx)        # explain from the rules alone
