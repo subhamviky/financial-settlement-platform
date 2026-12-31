@@ -18,6 +18,32 @@ The deterministic system of record of the order-to-cash landscape: `settlement-s
 
 If two documents disagree, say so in your change and fix the documentation; do not pick silently. The requirements file is a v1 baseline, and the design document describes the current system.
 
+## How code is written here
+Full standard: [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md). Names for each service: [settlement-service](settlement-service/coding_convention.toml), [audit-ai-service](audit-ai-service/coding_convention.toml).
+
+State
+- Pass request data through parameters: `ctx` (read-only) and a typed state. Never store it on `self`.
+- `self` holds only what belongs to the class for its whole life: clients, stores, limits, settings, locks.
+- Return one result. If a method handles several items, return `data`, `failed_keys` and `messages`.
+- At most five parameters besides `self` and `ctx`. Above that, use a typed state or a frozen dataclass.
+- Never rename an E2A hook parameter, a state field, or a stored or public name.
+
+Names
+- keys: `order_keys` | table: `order_list` | table by key: `orders_by_key`
+- structure: `order_state` or `order` | changed by the method: `order_draft` | context: `ctx`
+- output: `result.data`, `result.failed_keys`, `result.messages`
+- local: `total_amount` | class-wide: `self._limits` | constant: `MAX_ITEMS`
+- No single letters or generic names such as `data`, `raw` or `item` for parameters.
+- Java uses the same names in camelCase: `orderKeys`, `orderList`, `ordersByKey`, `orderDraft`, `totalAmount`, `limits`, `MAX_ITEMS`. Java is checked in review, not by a tool.
+
+Working order
+1. Read the requirement or invariant. If behaviour changes, change that text first and get it agreed.
+2. Write the code and the test, and link them in [`specs/`](specs/README.md).
+3. Update the README, design documents and changelog.
+4. Run the verify commands below.
+
+Existing code: apply this to what you add or change. Do not rename other code on the way.
+
 ## Rules for changes
 1. **Spec first.** Read the use case, rule and invariants your change touches. If behaviour changes, change the requirement or design document in the same change, before or with the code.
 2. **Never weaken an invariant.** I-1 to I-9 are not tuned per feature. A change that needs an exception needs a new ADR and a changed invariant, reviewed by a person.
