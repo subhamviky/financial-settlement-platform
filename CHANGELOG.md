@@ -3,6 +3,10 @@
 Newest first. Format: [Keep a Changelog](https://keepachangelog.com). Released by commit and Cloud Run revision.
 
 ## 31 December 2026
+### Changed
+- audit-ai-service: the agent's run state is typed (`AuditState`), its hooks have complete types and `process_raw` takes `event_payload`. No behaviour, stored key, field, API or event changed. settlement-service is unchanged.
+- The `aidlc-verify` workflow moves to A2C v1.22.1, so the gate now checks changed Python functions against `coding_convention.toml` (`warn`); Java is not checked by it.
+
 ### Added
 - `coding_convention.toml` (`e2a-default`, `warn`) in both service folders, and the rules of the [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md) in `AGENTS.md`, the README and the design document. No service code and no database migration changed, and nothing is checked against the convention yet.
 - Lock tests with literal values: `StoredContractTests` (tables, columns, the idempotency record and fingerprint, the `settlement.completed` payload) and `audit-ai-service/tests/test_stored_contracts.py` (row keys, finding fields, the event claim, the agent's state fields).

@@ -14,7 +14,7 @@ class AuditService {
   +poll_once(): int
   +consume(wait): dict
   +reconcile_dead_letters(): dict
-  +process_raw(raw): AuditFinding?
+  +process_raw(event_payload): AuditFinding?
   +audit_and_record(event): AuditFinding
   +finding(event_id)
   +list_findings(anomaly?)
@@ -38,6 +38,11 @@ class PolicyRAGPipeline {
   _evaluate_answer
 }
 class PagedIndex
+class AuditState <<TypedDict>> {
+  tenant_id, settlement
+  rule_hits, policies
+  groundedness, response, errors
+}
 class HttpSettlementClient
 class AuditReleaseGate
 BaseAgent <|-- SettlementAuditAgent
@@ -49,6 +54,7 @@ RiskRules --> VelocityWindow
 RiskRules --> DSAFacade : risk_band (LOWER_BOUND)
 AuditService --> SettlementAuditAgent
 SettlementAuditAgent --> PolicyRAGPipeline
+SettlementAuditAgent ..> AuditState
 AuditService --> HttpSettlementClient : feed, confirm
 AuditService --> Cosmos : rows, claims, lease
 AuditService --> PagedIndex

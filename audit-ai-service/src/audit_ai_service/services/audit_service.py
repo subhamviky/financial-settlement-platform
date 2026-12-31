@@ -17,6 +17,7 @@ from e2a_simulated_llm import SimulatedLLMService
 
 from ..agents.settlement_audit_agent import SettlementAuditAgent
 from ..models.events import AuditFinding, SettlementEvent
+from ..models.state import AuditState
 from .policy_rag import PolicyRAGPipeline
 from .risk_rules import RiskRules
 from .paged_index import PagedIndex
@@ -107,15 +108,15 @@ class AuditService:
     def process(self, event: SettlementEvent) -> Optional[AuditFinding]:
         return self.process_raw(event.model_dump(mode="json"))
 
-    def process_raw(self, raw: Dict) -> Optional[AuditFinding]:
+    def process_raw(self, event_payload: Dict) -> Optional[AuditFinding]:
         """Audit one event once (the feed path). It is settled by the same consumer as a queue
         delivery, under the same claim, through an in-process broker. The body is the event's JSON
         as settlement-service published it, so the claim's fingerprint matches the queue's copy.
         Returns the new finding, or None when the event was already handled or is not audited."""
-        if raw.get("event_type") not in AUDITED_TYPES:
+        if event_payload.get("event_type") not in AUDITED_TYPES:
             return None
         broker = InMemoryBroker()
-        broker.publish("feed", raw, {"tenant_id": str(raw.get("tenant_id"))})
+        broker.publish("feed", event_payload, {"tenant_id": str(event_payload.get("tenant_id"))})
         settled = SettlementEventConsumer(self, broker, "feed").settle(broker.receive("feed")[0], "feed",
                                                                       CONSUMER_CONFIG)
         if settled["decision"] == "processed":
@@ -151,7 +152,7 @@ class AuditService:
 
         query = " ".join(f"{h.policy_id} {h.rule} {h.detail}" for h in hits)
         policies = self.rag.retrieve(query, {}, tenant_id=event.tenant_id, rerank_top_n=3)
-        state = {"tenant_id": event.tenant_id, "settlement": s.model_dump(mode="json"),
+        state: AuditState = {"tenant_id": event.tenant_id, "settlement": s.model_dump(mode="json"),
                  "rule_hits": [h.model_dump() for h in hits], "policies": policies}
         config = {"llm_service": self.llm, "min_confidence": 0.5, "max_latency": 5.0}
         self.agent.run(state, config, tenant_id=event.tenant_id, idempotency_key=event.event_id)
