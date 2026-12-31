@@ -326,6 +326,12 @@ What the cloud run confirmed: an order paid through the ledger; the settlement e
 
 ![Figure 6 — audit-ai-service class model](images/05_class_audit.png)
 
+### 7.3 How code is written
+
+New and changed code follows the E2A [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md): spec first, request data as parameters rather than in an object's fields, and the names set in each service's `coding_convention.toml` (`e2a-default`, `warn`). Java uses the same names in camelCase. The classes in Section 8 are described as they are on `main`; code that predates the standard is not renamed until it is changed.
+
+Lock tests fix what stored data depends on, so that records written before a change are still read after it: `StoredContractTests` (table and column names, the idempotency record and its request fingerprint, the `settlement.completed` payload) and `audit-ai-service/tests/test_stored_contracts.py` (row keys, finding fields, the claim on an event and its fingerprint, the agent's state fields).
+
 ## 8. Low-Level Design — Class Contracts
 
 ### 8.1 settlement-service
@@ -451,8 +457,8 @@ What the cloud run confirmed: an order paid through the ledger; the settlement e
 
 | Evidence | What it proves |
 |---|---|
-| settlement-service tests (11 classes, 31 test methods; H2; the Service Bus publisher on the emulator in CI) | AC-1 to AC-8: completion, replay, conflict, policy and funds rejection, compensation, the feed, validation. Adjustments (write-off, refund, limits, concurrency, replay). Publisher selection. The policy agent's contract. Service callers: granted tenant and action served, no claims `401`, tenant or action not granted `403`, health open. |
-| audit-ai tests (13 modules, 41 test functions; again with Cosmos DB and Service Bus emulators, several replicas on one container) | AC-9 to AC-16: verdicts, confirmation, de-duplication across paths, degraded fallback, risk rules, contracts. Shared state, the queue consumer and dead letters, identity at ingress, the paged index. |
+| settlement-service tests (23 classes, 57 test methods; H2; the Service Bus publisher on the emulator in CI) | AC-1 to AC-8: completion, replay, conflict, policy and funds rejection, compensation, the feed, validation. Adjustments (write-off, refund, limits, concurrency, replay). Publisher selection. The policy agent's contract. Stored table and column names, the idempotency record and the event payload. Service callers: granted tenant and action served, no claims `401`, tenant or action not granted `403`, health open. |
+| audit-ai tests (19 modules, 58 test functions; again with Cosmos DB and Service Bus emulators, several replicas on one container) | AC-9 to AC-16: verdicts, confirmation, de-duplication across paths, degraded fallback, risk rules, contracts. Shared state, the queue consumer and dead letters, identity at ingress, the paged index. Stored row keys and claims. |
 | CI `audit-ai-service` | The tests twice (memory; emulators), E2A conformance (strict), the release gate on `evals/golden.json` and `evals/redteam.json` |
 | CI `contracts` | The events settlement-service's tests produced satisfy the schema |
 | CI `terraform` | Both stacks: `fmt`, `validate`, `terraform test` with mock providers |
