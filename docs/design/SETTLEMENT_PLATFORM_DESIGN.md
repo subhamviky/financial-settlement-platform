@@ -14,7 +14,7 @@
 | Document type | Design Document (HLD + LLD) |
 | Author | Subham Gupta, Principal Platform Architect |
 | Original design baseline | `subhamviky/financial-settlement-platform` `main` at `a08e39e`:<ul><li>**settlement-service:** Java 21, Spring Boot 3.5.7, about 1,800 lines in 43 classes, Flyway V1–V3, `infra/*.tf`, 11 test classes. Built on **e2a-java 1.9.1** (`e2a-cqrs`, `e2a-spring-jpa`, `e2a-identity`, `e2a-core`).</li><li>**audit-ai-service:** Python 3.12, FastAPI, about 900 lines, `infra/*.tf`, 11 test modules. Built on **E2A v1.9.1** and **e2a-adapters 1.9.1** `[azure]`.</li><li>**Shared:** `capability-oriented-dsa`; `contracts/events/`; `landscape-identity/` (the Entra apps, roles and grants of service-to-service identity, hub design note SI-01).</li></ul> |
-| Date | 31 December 2026 (audit-ai's typed run state, Section 8; A2C gate v1.22.1); 29 December 2026 (E2A v1.28.0, e2a-java 1.28.0, A2C gate v1.21.0); 22 December 2026 (change gate and standing context, Section 13.1); 21 November 2026 (E2A v1.9.1 and the release gate's evaluation outcomes); first issue 16 November 2026 |
+| Date | 31 December 2026 (A2C gate v1.24.0, the coding standard blocks from 14 January 2027); 31 December 2026 (audit-ai's typed run state, Section 8; A2C gate v1.22.1); 29 December 2026 (E2A v1.28.0, e2a-java 1.28.0, A2C gate v1.21.0); 22 December 2026 (change gate and standing context, Section 13.1); 21 November 2026 (E2A v1.9.1 and the release gate's evaluation outcomes); first issue 16 November 2026 |
 | Status | Current release context follows. The original baseline and historical results remain tied to their revisions. |
 
 ## Current implementation and release context
@@ -329,7 +329,7 @@ What the cloud run confirmed: an order paid through the ledger; the settlement e
 
 ### 7.3 How code is written
 
-New and changed code follows the E2A [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md): spec first, request data as parameters rather than in an object's fields, and the names set in each service's `coding_convention.toml` (`e2a-default`, `warn`). Java uses the same names in camelCase. The classes in Section 8 are described as they are on `main`; code that predates the standard is not renamed until it is changed. The pull request gate reports, without blocking, what a changed Python function misses; Java is checked in review.
+New and changed code follows the E2A [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md): spec first, request data as parameters rather than in an object's fields, and the names set in each service's `coding_convention.toml` (`e2a-default`, `block` from 14 January 2027). Java uses the same names in camelCase. The classes in Section 8 are described as they are on `main`; code that predates the standard is not renamed until it is changed. The pull request gate reports what a changed Python function misses, and fails the pull request for it from 14 January 2027; Java is checked in review.
 
 Lock tests fix what stored data depends on, so that records written before a change are still read after it: `StoredContractTests` (table and column names, the idempotency record and its request fingerprint, the `settlement.completed` payload) and `audit-ai-service/tests/test_stored_contracts.py` (row keys, finding fields, the claim on an event and its fingerprint, the agent's state fields).
 
@@ -478,7 +478,7 @@ AI-DLC generated the scaffold of `settlement-service` and `audit-ai-service`; th
 
 Both services upgraded from A2C 1.2.0 with no file replaced. Three kinds of generated file were left out, with the reason in the commit: a second, unfinished `SettlementPolicyAgent` in an `agents` package (the completed agent and its contract test stay in `service`), an empty `ServiceGovernance`, and an NFR contract test for `generated/nfr.py`, which the audit service had deleted. The audit service's generated agent contract test was adapted so the agent gets its policy pipeline and a flagged settlement. For `settlement-service` the gate installs Java 21 and the pinned E2A Java libraries, so a changed `.java` file is compiled with Maven.
 
-The same gate was trialled on the payment reconciliation engine on 21 December 2026 (synthetic data, CI): one pull request held for the label, one passed and one failed because it added a dependency. That proves the gate's rules, not the quality of any coding agent's changes. A2C v1.10.0 introduced the gate; the `aidlc-verify` workflow is pinned to v1.22.1. See [ADR 0015](../engineering/adr/0015-every-pull-request-runs-the-aidlc-verify-gate.md).
+The same gate was trialled on the payment reconciliation engine on 21 December 2026 (synthetic data, CI): one pull request held for the label, one passed and one failed because it added a dependency. That proves the gate's rules, not the quality of any coding agent's changes. A2C v1.10.0 introduced the gate; the `aidlc-verify` workflow is pinned to v1.24.0. See [ADR 0015](../engineering/adr/0015-every-pull-request-runs-the-aidlc-verify-gate.md).
 
 ## 14. Gaps, Deviations and Backlog
 
